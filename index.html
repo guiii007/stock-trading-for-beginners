@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="title" content="慢慢懂 · 炒股是怎么一回事？">
+  <meta name="description" content="用一家虚构的栗子面包店，把炒股讲成普通人听得懂的故事：买股票到底买的是什么、股价从哪里来、亲手玩一次十日模拟盘，再带走一份避坑清单。">
+  <meta name="theme-color" content="#F7EFE1">
+  <title>慢慢懂 · 炒股是怎么一回事？</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+/* =========================================================
+   慢慢懂 · 股票小课  |  样式
+   暖色纸张 + 手绘小店 + 克制的动效
+   ========================================================= */
+:root{
+  --paper:#F7EFE1;
+  --paper-deep:#F2E5D1;
+  --cream:#FFFBF3;
+  --cream-2:#FFF6E7;
+  --ink:#3B2A20;
+  --ink-soft:#5C4637;
+  --muted:#85705F;
+  --line:#E4D3BC;
+  --line-soft:#EDDFCC;
+  --tomato:#BC4F2F;
+  --tomato-dark:#9B3D22;
+  --tomato-soft:#F8E1D4;
+  --honey:#F1B85B;
+  --honey-soft:#FBEACB;
+  --sage:#789475;
+  --sage-dark:#49684F;
+  --sage-soft:#E1EAD9;
+  --up:#B64C2E;
+  --down:#3F6C55;
+  --night:#2C2520;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --hand:"STKaiti","KaiTi","Kaiti SC","FangSong",serif;
+  --shadow:0 26px 60px -34px rgba(72,43,24,.42), 0 2px 8px rgba(72,43,24,.05);
+  --shadow-soft:0 14px 36px -24px rgba(72,43,24,.38);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(rgba(94,63,38,.055) 1px, transparent 1.3px),
+    radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.3px),
+    radial-gradient(1200px 600px at 85% -5%, rgba(241,184,91,.22), transparent 65%),
+    radial-gradient(900px 600px at -5% 30%, rgba(255,251,243,.75), transparent 60%);
+  background-size:26px 26px, 43px 43px, auto, auto;
+  background-position:0 0, 13px 19px, 0 0, 0 0;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:#F3C98D;color:#2D1E15}
+h1,h2,h3,p,figure,blockquote,ul,ol{margin:0}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+img,svg{display:block}
+:focus-visible{outline:3px solid rgba(188,79,47,.55);outline-offset:3px}
+.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nowrap{white-space:nowrap}
+.wrap{width:min(1140px, calc(100% - 48px));margin-inline:auto}
+.wrap.wide{width:min(1180px, calc(100% - 48px))}
+.skip-link{position:fixed;left:16px;top:-80px;z-index:1000;background:var(--ink);color:#FFF7EA;padding:10px 18px;border-radius:12px;font-size:14px;transition:top .2s}
+.skip-link:focus{top:16px}
+.read-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:1000;background:linear-gradient(90deg,var(--tomato),var(--honey));transform:scaleX(0);transform-origin:0 50%;border-radius:0 3px 3px 0;pointer-events:none}
+
+/* ---------- 按钮 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:15px 26px;border-radius:999px;border:1.5px solid transparent;
+  font-size:15.5px;font-weight:700;line-height:1.3;letter-spacing:.01em;cursor:pointer;
+  transition:transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease, border-color .22s ease;
+  white-space:nowrap;
+}
+.btn .icon{width:18px;height:18px;stroke-width:2.1;transition:transform .22s ease}
+.btn-primary{background:var(--tomato);color:#FFF9F0;box-shadow:0 14px 26px -14px rgba(188,79,47,.8), inset 0 -2px 0 rgba(90,30,12,.18)}
+.btn-primary:hover{background:var(--tomato-dark);transform:translateY(-2px);box-shadow:0 18px 30px -14px rgba(155,61,34,.8), inset 0 -2px 0 rgba(90,30,12,.18)}
+.btn-primary:hover .icon{transform:translateX(3px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{background:rgba(255,251,243,.45);border-color:rgba(59,42,32,.38);color:var(--ink)}
+.btn-ghost:hover{background:var(--cream);border-color:var(--ink);transform:translateY(-2px)}
+.btn-ghost .icon{stroke-width:2}
+.btn-dark{background:var(--ink);color:#FFF6E6;box-shadow:0 12px 24px -14px rgba(59,42,32,.8)}
+.btn-dark:hover{background:#2B1E16;transform:translateY(-2px)}
+
+/* ---------- 页头 ---------- */
+.site-header{position:sticky;top:0;z-index:90;padding:15px 0;transition:background .3s ease, box-shadow .3s ease, padding .3s ease;border-bottom:1px solid transparent}
+.site-header.is-scrolled{background:rgba(247,239,225,.88);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 10px 30px -24px rgba(72,43,24,.5);border-bottom-color:rgba(228,211,188,.7);padding:10px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:inline-flex;align-items:center;gap:11px;flex:none}
+.brand-mark{width:43px;height:43px;border-radius:14px;background:var(--tomato);color:#FFF6E6;display:grid;place-items:center;box-shadow:0 8px 16px -9px rgba(188,79,47,.85), inset 0 -2px 0 rgba(90,30,12,.2);transform:rotate(-3deg);transition:transform .3s ease}
+.brand:hover .brand-mark{transform:rotate(4deg) scale(1.04)}
+.brand-mark .icon{width:25px;height:25px;stroke-width:2.1}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text b{font-family:var(--serif);font-size:21px;font-weight:900;letter-spacing:.02em}
+.brand-text small{font-size:10.5px;letter-spacing:.28em;color:var(--muted);margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{position:relative;display:inline-flex;align-items:baseline;gap:6px;font-size:14px;font-weight:500;color:var(--ink-soft);padding:6px 0;transition:color .2s}
+.nav-links a span{font-family:Georgia,serif;font-size:11px;color:#A88A6C;letter-spacing:.04em}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--tomato);transform:scaleX(0);transform-origin:0 50%;transition:transform .28s ease}
+.nav-links a:hover{color:var(--tomato)}
+.nav-links a.is-active{color:var(--ink);font-weight:700}
+.nav-links a.is-active::after{transform:scaleX(1)}
+.nav-cta{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(59,42,32,.32);font-size:13.5px;font-weight:700;color:var(--ink);transition:all .22s ease;background:rgba(255,251,243,.35)}
+.nav-cta .icon{width:15px;height:15px;stroke-width:2.2;transition:transform .2s}
+.nav-cta:hover{background:var(--ink);color:#FFF6E6;border-color:var(--ink)}
+.nav-cta:hover .icon{transform:translateX(3px)}
+
+/* ---------- 通用区块 ---------- */
+.section{padding:100px 0;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--tomato);margin-bottom:16px}
+.kicker::before{content:"";width:26px;height:1.5px;background:currentColor;border-radius:2px}
+.kicker-light{color:#F1B85B}
+.kicker-dark{color:#6B3A17}
+.section h2{font-family:var(--serif);font-weight:900;font-size:clamp(33px,4.2vw,50px);line-height:1.26;letter-spacing:-.015em;color:var(--ink)}
+.section-head{margin-bottom:44px;max-width:780px}
+.section-lead{font-size:17px;line-height:1.95;color:var(--ink-soft);margin-top:18px;max-width:700px}
+
+/* ---------- 入场动画 ---------- */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.2,.7,.2,1), transform .85s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in-view{opacity:1;transform:none}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{position:relative;padding:26px 0 34px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(680px 460px at 84% 34%, rgba(241,184,91,.2), transparent 70%);pointer-events:none;z-index:-1}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:30px;align-items:center}
+.hero-kicker{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--ink-soft);background:rgba(255,251,243,.7);border:1px solid var(--line);border-radius:999px;padding:7px 15px 7px 12px;box-shadow:0 8px 18px -14px rgba(72,43,24,.5)}
+.hero-kicker i{width:3px;height:3px;border-radius:50%;background:#B49A80}
+.kicker-dot{width:7px;height:7px;border-radius:50%;background:var(--tomato);box-shadow:0 0 0 0 rgba(188,79,47,.5);animation:pulseDot 2.2s ease-out infinite}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(48px,6.1vw,84px);line-height:1.13;letter-spacing:-.035em;color:var(--ink);margin-top:22px}
+.hero-mark{position:relative;display:inline-block;color:var(--tomato);white-space:nowrap;isolation:isolate}
+.hero-mark::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.07em;height:.22em;border-radius:99px;background:linear-gradient(90deg, rgba(241,184,91,.8), rgba(241,184,91,.32));z-index:-1;transform:rotate(-1.2deg)}
+.hero-lead{font-size:clamp(16.5px,1.5vw,19px);line-height:1.95;color:var(--ink-soft);max-width:525px;margin-top:24px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px}
+.hero-facts li{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink-soft);font-weight:500}
+.hero-facts .icon{width:17px;height:17px;padding:3px;background:var(--sage-soft);color:var(--sage-dark);border-radius:50%;stroke-width:2.6}
+
+.hero-visual{position:relative;width:100%;max-width:565px;margin-left:auto}
+.hero-svg{width:100%;height:auto;overflow:visible;font-family:var(--sans)}
+.js .hero-copy > *{animation:heroRise .85s cubic-bezier(.2,.7,.2,1) both}
+.js .hero-copy > :nth-child(1){animation-delay:.05s}
+.js .hero-copy > :nth-child(2){animation-delay:.14s}
+.js .hero-copy > :nth-child(3){animation-delay:.23s}
+.js .hero-copy > :nth-child(4){animation-delay:.32s}
+.js .hero-copy > :nth-child(5){animation-delay:.4s}
+.js .hero-visual{animation:heroVisualIn 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:.12s}
+.sun-rays{transform-origin:458px 106px;animation:spin 70s linear infinite}
+.cloud-1{animation:cloudFloat 9s ease-in-out infinite alternate}
+.cloud-2{animation:cloudFloat 12s ease-in-out infinite alternate-reverse}
+.tree{transform-origin:78px 470px;animation:treeSway 8s ease-in-out infinite alternate}
+.float-leaf{transform-box:fill-box;transform-origin:center;animation:leafDrift 6.5s ease-in-out infinite alternate}
+.leaf-1{animation-delay:-2s}
+.leaf-2{animation-delay:-4s}
+.cat{animation:catBreathe 4.2s ease-in-out infinite}
+.cat-tail{transform-box:fill-box;transform-origin:0% 60%;animation:tailFlick 5s ease-in-out infinite alternate}
+.plant{transform-box:fill-box;transform-origin:50% 100%;animation:plantSway 6.5s ease-in-out infinite alternate}
+.sign-board{transform-box:fill-box;transform-origin:50% 0%;animation:signSwing 7s ease-in-out infinite alternate}
+
+.hero-price-card{
+  position:absolute;top:18px;right:-8px;width:204px;
+  background:var(--cream);border:1px solid rgba(93,63,40,.12);border-radius:20px;
+  padding:14px 16px 13px;box-shadow:0 24px 44px -22px rgba(72,43,24,.5), 0 3px 9px rgba(72,43,24,.08);
+  transform:rotate(2.2deg);animation:floatCard 5.5s ease-in-out infinite;
+}
+.hpc-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.hpc-name{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+.hpc-name i{width:6px;height:6px;border-radius:50%;background:var(--sage)}
+.hpc-badge{font-size:9.5px;color:#9A7A5A;background:#F6EBD9;padding:2px 7px;border-radius:999px;letter-spacing:.03em;white-space:nowrap}
+.hpc-value{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:7px}
+.hpc-value strong{font-family:var(--serif);font-size:29px;font-weight:900;line-height:1.1;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.hpc-change{font-size:11.5px;font-weight:700;color:var(--up);background:var(--tomato-soft);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.hpc-spark{width:100%;height:34px;margin-top:5px}
+.hpc-foot{font-size:10.5px;color:var(--muted);letter-spacing:.02em;margin-top:3px;border-top:1px dashed var(--line);padding-top:7px}
+.hero-note{
+  position:absolute;left:-20px;bottom:8px;
+  background:#FAE7B8;color:#5B4028;font-family:var(--hand);font-size:19px;line-height:1.45;
+  padding:15px 20px 14px;border-radius:4px 4px 8px 4px;transform:rotate(-3.2deg);
+  box-shadow:0 14px 26px -14px rgba(92,62,30,.55), inset 0 0 0 1px rgba(122,86,38,.12);
+}
+.hero-note .note-tape{position:absolute;top:-10px;left:50%;width:58px;height:18px;transform:translateX(-50%) rotate(-4deg);background:rgba(255,250,235,.72);box-shadow:0 1px 2px rgba(80,50,20,.12);border-left:1px dashed rgba(130,96,50,.2);border-right:1px dashed rgba(130,96,50,.2)}
+.scroll-cue{display:flex;align-items:center;gap:10px;width:max-content;margin:8px auto 0;font-size:12px;letter-spacing:.2em;color:var(--muted);font-weight:500}
+.scroll-cue i{position:relative;width:19px;height:29px;border:1.5px solid #A9917A;border-radius:999px}
+.scroll-cue i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--tomato);animation:scrollWheel 1.9s ease-in-out infinite}
+.scroll-cue:hover{color:var(--tomato)}
+
+/* =========================================================
+   01 股权
+   ========================================================= */
+.basics{padding-top:96px;overflow-x:clip}
+.basics-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:58px;align-items:center}
+.basics-copy .lead{font-size:17px;line-height:1.98;color:var(--ink-soft);margin-top:24px}
+.return-sources{display:grid;gap:13px;margin-top:28px}
+.source-card{display:flex;gap:15px;align-items:flex-start;padding:19px 20px;background:rgba(255,251,243,.66);border:1px solid rgba(118,84,52,.12);border-radius:20px;box-shadow:0 12px 26px -24px rgba(72,43,24,.55);transition:transform .25s ease, box-shadow .25s ease, background .25s ease}
+.source-card:hover{transform:translateY(-3px);background:var(--cream);box-shadow:0 20px 34px -26px rgba(72,43,24,.5)}
+.source-icon{width:46px;height:46px;flex:none;border-radius:15px;background:var(--honey-soft);color:#92601E;display:grid;place-items:center;font-size:23px}
+.source-icon .icon{width:23px;height:23px}
+.source-card h3{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:16.5px;font-weight:700;line-height:1.5;color:var(--ink);margin-bottom:4px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.04em;background:#F5E6D0;color:#8A5A2E;padding:2px 9px;border-radius:999px;line-height:1.7}
+.source-card p{font-size:14px;line-height:1.8;color:var(--ink-soft)}
+.key-note{display:flex;align-items:flex-start;gap:11px;margin-top:24px;padding:4px 0 4px 17px;border-left:3px solid var(--honey)}
+.key-note .icon{width:23px;height:23px;color:var(--tomato);margin-top:3px}
+.key-note p{font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.75;color:var(--ink)}
+
+.cert-wrap{position:relative}
+.cert-wrap::before{content:"";position:absolute;inset:22px -16px -16px 24px;border-radius:34px;background:linear-gradient(140deg, rgba(241,184,91,.38), rgba(188,79,47,.1));transform:rotate(2.2deg);z-index:-1}
+.cert-card{
+  position:relative;background:
+    linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,0)), #FFFDF6;
+  border:1.5px solid #D8C2A2;border-radius:26px;padding:29px 29px 22px;
+  box-shadow:0 36px 60px -34px rgba(72,43,24,.55), inset 0 0 0 1px rgba(255,255,255,.7);
+  transform:rotate(.55deg);
+}
+.cert-card::before{content:"";position:absolute;inset:8px;border:1px dashed rgba(123,85,52,.24);border-radius:19px;pointer-events:none}
+.cert-card > *{position:relative}
+.cert-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cert-overline{display:block;font-family:Georgia,serif;font-size:9.5px;letter-spacing:.16em;color:#9B8269;font-weight:600}
+.cert-top h3{font-family:var(--serif);font-size:26px;font-weight:900;line-height:1.35;color:var(--ink);margin-top:5px;letter-spacing:.01em}
+.cert-top h3 span{display:inline-block;vertical-align:middle;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.08em;background:var(--tomato);color:#FFF8EC;padding:3px 9px;border-radius:6px;margin-left:5px;transform:translateY(-2px)}
+.cert-no{font-family:Georgia,serif;font-size:11px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:4px 9px;white-space:nowrap;margin-top:2px;background:rgba(255,255,255,.4)}
+.cert-rule{display:flex;align-items:center;gap:11px;margin:17px 0 10px}
+.cert-rule span{flex:1;height:1px;background:linear-gradient(90deg, transparent, #D8C3A6)}
+.cert-rule span:last-child{background:linear-gradient(90deg, #D8C3A6, transparent)}
+.cert-rule .icon{width:21px;height:21px;color:var(--tomato)}
+.cert-owner{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.cert-label{font-size:13px;color:var(--muted);letter-spacing:.03em}
+.own-number{display:flex;align-items:baseline;margin-top:2px;line-height:1.05}
+.own-number #ownPercent{font-family:var(--serif);font-size:clamp(58px,5.8vw,80px);font-weight:900;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:.98}
+.own-unit{font-family:var(--serif);font-size:27px;font-weight:800;color:var(--tomato);margin-left:5px}
+.own-caption{font-size:13px;color:var(--muted);margin-top:7px}
+.own-caption strong{color:var(--ink);font-weight:700}
+.cert-seal{width:108px;height:108px;flex:none;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#B5482B;border:2px solid rgba(188,79,47,.55);transform:rotate(9deg);background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.7), rgba(248,225,212,.35));box-shadow:inset 0 0 0 4px #FFFDF6, inset 0 0 0 5px rgba(188,79,47,.32), 0 8px 16px -12px rgba(120,50,28,.45);position:relative;opacity:.92}
+.cert-seal::after{content:"";position:absolute;inset:10px;border-radius:50%;border:1px dashed rgba(188,79,47,.38)}
+.cert-seal .icon{width:25px;height:25px;margin-bottom:1px}
+.cert-seal b{font-size:12.5px;letter-spacing:.13em;line-height:1.5;font-weight:700}
+.cert-seal small{font-size:8px;letter-spacing:.08em;opacity:.75;line-height:1.4}
+
+.bun-panel{margin-top:19px;background:#FAF1E1;border:1px solid #EAD9C0;border-radius:18px;padding:15px 16px 13px}
+.bun-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-bottom:11px;letter-spacing:.02em}
+.bun-head span:last-child{color:#9B7A58;white-space:nowrap}
+.bun-grid{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
+.bun-grid .bun{aspect-ratio:1;padding:0;border:0;border-radius:4px;background:#E7D6BD;cursor:pointer;transition:transform .16s ease, background .18s ease, border-radius .18s ease;min-width:0;position:relative;box-shadow:inset 0 -1px 0 rgba(92,62,34,.08)}
+.bun-grid .bun:hover{transform:scale(1.4);z-index:2;border-radius:5px;box-shadow:0 3px 8px rgba(92,62,34,.28)}
+.bun-grid .bun.is-held{background:linear-gradient(145deg,#D66A45,var(--tomato));box-shadow:inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 0 rgba(92,26,10,.16)}
+.bun-grid .bun.is-held:hover{background:var(--tomato-dark)}
+.bun-grid .bun.is-pop{animation:cellPop .3s ease}
+.bun-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 15px;margin-top:11px;font-size:11.5px;color:var(--muted)}
+.bun-legend span{display:inline-flex;align-items:center;gap:5px}
+.bun-dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:#E7D6BD}
+.bun-dot.is-held{background:var(--tomato)}
+.bun-hint{margin-left:auto;color:#B1703C;letter-spacing:.02em}
+
+.share-controls{margin-top:19px}
+.control-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.control-head label{font-size:14.5px;font-weight:700;color:var(--ink)}
+.range-value output{display:inline-block;background:var(--ink);color:var(--cream);padding:3px 12px;border-radius:999px;font-size:12.5px;font-weight:600;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.range-row{display:flex;align-items:center;gap:11px}
+.round-btn{width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid #DECDB6;background:rgba(255,255,255,.55);color:var(--ink-soft);font-size:19px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:all .18s ease;padding:0 0 2px}
+.round-btn:hover{background:var(--ink);color:#FFF6E6;border-color:var(--ink)}
+.round-btn:active{transform:scale(.93)}
+#shareRange{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:6px;border-radius:999px;background:linear-gradient(90deg, var(--tomato) 0 var(--fill, 9.09%), #E8D7BE var(--fill, 9.09%) 100%);outline:none;cursor:pointer;margin:0}
+#shareRange::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--cream);border:3.5px solid var(--tomato);box-shadow:0 4px 10px -2px rgba(120,50,28,.38);cursor:grab;transition:transform .15s ease}
+#shareRange::-webkit-slider-thumb:hover{transform:scale(1.12)}
+#shareRange::-webkit-slider-thumb:active{cursor:grabbing;transform:scale(1.04)}
+#shareRange::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:var(--cream);border:3.5px solid var(--tomato);box-shadow:0 4px 10px -2px rgba(120,50,28,.38);cursor:grab}
+#shareRange:focus-visible{outline:3px solid rgba(188,79,47,.4);outline-offset:6px}
+.quick-picks{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.quick-picks button{border:1px solid #E2D0B7;background:transparent;color:var(--ink-soft);font-size:12.5px;font-weight:500;padding:5px 12px;border-radius:999px;cursor:pointer;transition:all .18s ease;line-height:1.5}
+.quick-picks button:hover{border-color:var(--tomato);color:var(--tomato);background:rgba(255,251,243,.6)}
+.quick-picks button.is-active{background:var(--tomato);border-color:var(--tomato);color:#FFF8EC;font-weight:600;box-shadow:0 6px 12px -8px rgba(188,79,47,.7)}
+
+.earning-box{display:flex;gap:12px;align-items:flex-start;margin-top:18px;background:#FCEFD7;border:1px solid #EFDBB7;border-radius:16px;padding:14px 15px;transition:background .3s ease}
+.earning-box.is-full{background:#FCE7D9;border-color:#EFC9B5}
+.earning-icon{width:38px;height:38px;flex:none;border-radius:12px;background:#F6DDA9;color:#8E5B1C;display:grid;place-items:center;font-size:20px}
+.earning-icon .icon{width:21px;height:21px}
+.earning-title{font-size:14px;font-weight:600;color:var(--ink);line-height:1.6}
+.earning-title strong{font-variant-numeric:tabular-nums;color:#7F4E18}
+.earning-line{font-size:13.5px;color:var(--ink-soft);margin-top:2px;line-height:1.7}
+.earning-line strong{font-size:18px;font-weight:800;color:var(--tomato);font-variant-numeric:tabular-nums;font-family:var(--serif);margin:0 2px}
+.earning-note{font-size:11.5px;line-height:1.65;color:#86705B;margin-top:5px}
+.cert-foot{text-align:center;font-size:10.5px;letter-spacing:.09em;color:#A28C77;margin-top:13px}
+
+/* =========================================================
+   02 夜色调价拍卖
+   ========================================================= */
+.night-section{padding:70px 0 84px}
+.night-panel{
+  position:relative;overflow:hidden;color:#F5EADB;border-radius:40px;
+  padding:clamp(26px,4.2vw,58px);
+  background:
+    radial-gradient(520px 300px at 90% 0%, rgba(200,88,52,.3), transparent 65%),
+    radial-gradient(420px 340px at 2% 100%, rgba(241,184,91,.15), transparent 65%),
+    linear-gradient(155deg,#332B25 0%, #29231E 55%, #2E2520 100%);
+  box-shadow:0 42px 80px -50px rgba(41,26,16,.85), inset 0 1px 0 rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.06);
+}
+.night-panel::before{content:"";position:absolute;right:-130px;top:-150px;width:460px;height:460px;border-radius:50%;border:1px solid rgba(255,246,232,.06);box-shadow:0 0 0 44px rgba(255,246,232,.025), 0 0 0 88px rgba(255,246,232,.018);pointer-events:none}
+.night-head{position:relative;max-width:760px}
+.night-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(32px,4vw,49px);line-height:1.28;letter-spacing:-.015em;color:#FFF5E6}
+.night-lead{font-size:16.5px;line-height:1.95;color:#D2C1AF;margin-top:17px;max-width:660px}
+.night-lead strong{color:#FFE9BD;font-weight:700}
+
+.auction-card{position:relative;margin-top:32px;background:var(--cream);color:var(--ink);border-radius:26px;padding:clamp(18px,2.5vw,30px);box-shadow:0 30px 60px -30px rgba(0,0,0,.65), 0 2px 0 rgba(255,255,255,.5) inset}
+.auction-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.auction-name{display:flex;align-items:center;gap:13px}
+.auction-logo{width:49px;height:49px;flex:none;border-radius:15px;background:var(--tomato);color:#FFF7EA;display:grid;place-items:center;box-shadow:0 10px 18px -10px rgba(188,79,47,.8)}
+.auction-logo .icon{width:25px;height:25px}
+.auction-name strong{display:block;font-size:18.5px;font-weight:800;line-height:1.4;color:var(--ink);font-family:var(--serif);letter-spacing:.005em}
+.auction-name small{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.6}
+.live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 0 rgba(120,148,117,.5);animation:pulseSage 2.2s ease-out infinite}
+.auction-price-box{text-align:right}
+.ap-label{font-size:12px;color:var(--muted);display:flex;align-items:center;justify-content:flex-end;gap:7px;line-height:1.7}
+#auctionMood{display:inline-block;font-size:10.5px;color:var(--ink-soft);background:#F1E6D4;padding:2px 9px;border-radius:999px;font-weight:600;transition:background .25s, color .25s}
+.ap-row{display:flex;align-items:center;justify-content:flex-end;gap:11px;margin-top:2px}
+.ap-price{display:inline-flex;align-items:baseline;gap:2px;font-family:var(--serif);color:var(--ink);line-height:1.05;font-variant-numeric:tabular-nums}
+.ap-price span{font-size:19px;font-weight:700;color:var(--ink-soft);font-family:var(--sans)}
+.ap-price strong{font-size:42px;font-weight:900;letter-spacing:-.02em;transition:color .25s ease}
+.auction-card.is-up .ap-price strong{color:var(--up)}
+.auction-card.is-down .ap-price strong{color:var(--down)}
+.ap-change{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;line-height:1.6;background:#EFE4D2;color:var(--ink-soft);transition:background .25s, color .25s}
+.ap-change.is-idle{font-weight:500;color:var(--muted);background:transparent;border:1px dashed #DCC9AF;padding:3px 9px}
+.ap-change.is-up{background:var(--tomato-soft);color:var(--up)}
+.ap-change.is-down{background:var(--sage-soft);color:var(--down)}
+.ap-change.is-flat{background:#EFE4D2;color:var(--ink-soft)}
+
+.scenario-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:18px;border-top:1px dashed #DECEB8}
+.scenario-tab{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;border:1.5px solid #E4D2B9;background:transparent;color:var(--ink-soft);font-size:13.5px;font-weight:600;cursor:pointer;transition:all .2s ease;line-height:1.6}
+.scenario-tab .icon{width:15px;height:15px;stroke-width:2}
+.scenario-tab:hover{background:#F8F0E2;border-color:#D3BA99;transform:translateY(-1px)}
+.scenario-tab.is-active{background:var(--ink);border-color:var(--ink);color:#FFF4DE;box-shadow:0 8px 16px -10px rgba(59,42,32,.7)}
+.scenario-context{margin-top:12px;background:#FBF3E5;border-left:3px solid var(--honey);border-radius:0 12px 12px 0;padding:9px 14px;font-size:13.5px;line-height:1.8;color:var(--ink-soft);transition:opacity .2s}
+.scenario-context.is-swap{animation:softFade .35s ease}
+
+.orderbook{display:grid;grid-template-columns:minmax(0,1fr) 140px minmax(0,1fr);gap:16px;align-items:start;margin-top:18px}
+.order-title{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.side-pill{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:12.5px;font-weight:700;letter-spacing:.04em}
+.side-pill.buy{background:var(--tomato);color:#FFF8ED}
+.side-pill.sell{background:var(--sage-dark);color:#FFF8ED}
+.order-title strong{display:block;font-size:14.5px;font-weight:700;line-height:1.4;color:var(--ink)}
+.order-title small{display:block;font-size:11px;color:var(--muted);line-height:1.5;margin-top:1px}
+.order-list{display:grid;gap:7px}
+.order{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 13px;border-radius:12px;background:#F9F0E1;border:1.5px solid transparent;font-size:13.5px;line-height:1.5;transition:background .3s, border-color .3s, opacity .3s, box-shadow .3s, transform .3s;animation:orderIn .4s cubic-bezier(.2,.7,.2,1) both}
+.order:nth-child(1){animation-delay:.03s}.order:nth-child(2){animation-delay:.09s}.order:nth-child(3){animation-delay:.15s}
+.order .order-name{display:inline-flex;align-items:center;gap:7px;color:var(--ink-soft);font-weight:500;white-space:nowrap}
+.order .order-name::before{content:"";width:6px;height:6px;border-radius:50%;background:#C7AE90;flex:none}
+.order .order-price{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.order.buy-order .order-price{color:var(--up)}
+.order.sell-order .order-price{color:var(--down)}
+.order.is-top{background:#FBF1E1;border-color:rgba(188,79,47,.26);box-shadow:0 6px 14px -12px rgba(72,43,24,.55)}
+.order.sell-order.is-top{border-color:rgba(73,104,79,.28)}
+.order.is-top .order-name{color:var(--ink);font-weight:700}
+.order.is-top .order-name::before{background:var(--tomato)}
+.order.sell-order.is-top .order-name::before{background:var(--sage-dark)}
+.order.is-matched{border-color:var(--tomato)!important;background:#FBE3D6!important;box-shadow:0 0 0 4px rgba(188,79,47,.12);transform:scale(1.02);z-index:1}
+.order.sell-order.is-matched{border-color:var(--sage-dark)!important;background:#E4EDDC!important;box-shadow:0 0 0 4px rgba(73,104,79,.12)}
+.order.is-matched .order-name::before{background:var(--tomato)}
+.order.sell-order.is-matched .order-name::before{background:var(--sage-dark)}
+.order.is-dim{opacity:.45}
+.order .order-tag{font-size:10px;font-weight:700;background:rgba(255,255,255,.65);border-radius:999px;padding:1px 6px;letter-spacing:.02em}
+.order.buy-order .order-tag{color:var(--up)}
+.order.sell-order .order-tag{color:var(--down)}
+
+.match-mid{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding-top:38px;min-width:0}
+.match-arrows{display:flex;gap:5px}
+.match-arrows i{width:26px;height:26px;border-radius:50%;background:#F3E5CF;color:var(--tomato);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;line-height:1;transition:all .3s ease}
+.match-mid.is-ready .match-arrows i{animation:nudgeArrow 1.5s ease-in-out infinite}
+.match-mid.is-ready .match-arrows i:last-child{animation-delay:.15s}
+.match-btn{appearance:none;border:0;background:var(--tomato);color:#FFF9F0;font-size:14.5px;font-weight:700;padding:12px 21px;border-radius:999px;cursor:pointer;box-shadow:0 10px 20px -10px rgba(188,79,47,.75), inset 0 -2px 0 rgba(90,30,12,.18);transition:transform .2s ease, background .2s ease, box-shadow .2s ease, color .2s ease;white-space:nowrap;line-height:1.4}
+.match-btn:hover:not(:disabled){background:var(--tomato-dark);transform:translateY(-2px);box-shadow:0 14px 24px -10px rgba(155,61,34,.7)}
+.match-btn:active:not(:disabled){transform:translateY(0)}
+.match-btn.is-done,.match-btn:disabled{background:#EDE2D1;color:#8E7966;box-shadow:none;cursor:default}
+.match-mid small{font-size:11px;line-height:1.7;color:var(--muted)}
+.match-result{margin-top:15px;display:flex;align-items:flex-start;gap:10px;background:#F8F1E4;border:1px solid #EADBC5;border-radius:15px;padding:13px 15px;font-size:13.5px;line-height:1.8;color:var(--ink-soft);animation:softFade .4s ease}
+.match-result[hidden]{display:none}
+.match-result .mr-mark{width:25px;height:25px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--honey);color:#4C3317;font-size:13px;font-weight:800;margin-top:2px;line-height:1}
+.match-result strong{color:var(--ink);font-weight:700}
+.match-result.is-up{border-color:#EFD0BD;background:#FDF2E9}
+.match-result.is-down{border-color:#CBDCC5;background:#F1F5EC}
+.match-result.is-flat{border-color:#E7D6BE;background:#F9F2E6}
+.match-result.is-up .mr-mark{background:var(--tomato);color:#FFF8EC}
+.match-result.is-down .mr-mark{background:var(--sage-dark);color:#FFF8EC}
+.match-result.is-up strong.price-em{color:var(--up)}
+.match-result.is-down strong.price-em{color:var(--down)}
+.auction-foot{font-size:11.5px;line-height:1.8;color:#93806D;margin-top:14px}
+
+.forces-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;position:relative}
+.force-card{background:rgba(255,248,235,.055);border:1px solid rgba(255,248,235,.11);border-radius:21px;padding:23px 22px 21px;transition:transform .28s ease, background .28s ease, border-color .28s ease}
+.force-card:hover{transform:translateY(-4px);background:rgba(255,248,235,.09);border-color:rgba(255,248,235,.2)}
+.force-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(241,184,91,.14);color:#F1BC6D;margin-bottom:14px;font-size:22px}
+.force-icon .icon{width:23px;height:23px}
+.force-card h3{font-family:var(--serif);font-size:19px;font-weight:800;line-height:1.45;color:#FFF2DF;margin-bottom:6px;letter-spacing:.01em}
+.force-card p{font-size:13.5px;line-height:1.85;color:#C9B9A8}
+.force-tag{display:inline-block;margin-top:13px;font-size:11px;font-weight:600;letter-spacing:.05em;color:#F1C47D;background:rgba(241,184,91,.1);border:1px solid rgba(241,184,91,.16);border-radius:999px;padding:3px 10px;line-height:1.6}
+.night-bottom{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:16px;align-items:stretch;position:relative}
+.night-quote{margin:0;padding:21px 23px;border-left:3px solid #F1B85B;border-radius:0 18px 18px 0;background:rgba(255,248,235,.055);font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.85;color:#FFF1DC}
+.night-quote cite{display:block;font-family:var(--sans);font-style:normal;font-size:11.5px;font-weight:400;line-height:1.7;color:#B6A28D;margin-top:9px;letter-spacing:.01em}
+.value-note{padding:21px 23px;border-radius:18px;background:rgba(255,248,235,.04);border:1px dashed rgba(255,248,235,.18)}
+.value-note strong{display:block;font-size:14.5px;font-weight:700;letter-spacing:.08em;color:#F1B85B;margin-bottom:7px}
+.value-note p{font-size:13.5px;line-height:1.88;color:#CBBCAA}
+
+/* =========================================================
+   03 模拟盘
+   ========================================================= */
+.lab-section{padding-top:86px}
+.sim-card{position:relative;background:var(--cream);border:1px solid #E7D6BF;border-radius:32px;padding:clamp(19px,3vw,36px);box-shadow:var(--shadow)}
+.sim-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:21px;border-bottom:1px dashed #DECDB4}
+.sim-title{display:flex;align-items:center;gap:13px}
+.sim-logo{width:49px;height:49px;flex:none;border-radius:15px;background:var(--sage-soft);color:var(--sage-dark);display:grid;place-items:center;font-size:24px}
+.sim-logo .icon{width:25px;height:25px}
+.sim-title h3{font-family:var(--serif);font-size:24px;font-weight:900;line-height:1.35;color:var(--ink);letter-spacing:.01em}
+.sim-title p{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.6}
+.sim-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.meta-pill{font-size:11.5px;color:var(--ink-soft);border:1px solid #E6D4BB;border-radius:999px;padding:4px 10px;line-height:1.6;background:#FBF5E9;white-space:nowrap}
+.day-counter{font-size:13px;color:var(--ink-soft);margin-left:5px;white-space:nowrap;font-weight:500}
+.day-counter strong{font-family:Georgia,serif;font-size:17px;color:var(--tomato);margin:0 2px;font-weight:700}
+
+.sim-grid{display:grid;grid-template-columns:minmax(0,296px) minmax(0,1fr);gap:clamp(16px,2.3vw,30px);align-items:start;margin-top:23px}
+.ledger{background:#F9F1E4;border:1px solid #E9D8BF;border-radius:23px;padding:19px 18px 17px;min-width:0}
+.ledger-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ledger-label{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.5}
+.ledger-label .icon{width:17px;height:17px;color:var(--tomato);stroke-width:2}
+.virtual-tag{font-size:10px;font-weight:600;color:#8A6B4A;background:#F1E4CF;border-radius:999px;padding:2px 8px;line-height:1.7;white-space:nowrap}
+.total-wrap{margin-top:12px}
+.total-wrap > span:first-child{font-size:12px;color:var(--muted);letter-spacing:.03em}
+.total-assets{display:flex;align-items:baseline;gap:4px;margin-top:1px}
+.total-assets small{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink-soft)}
+.total-assets strong{font-family:var(--serif);font-size:clamp(34px,3.2vw,40px);font-weight:900;line-height:1.2;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums;transition:color .25s ease}
+.total-assets strong.is-pulse{animation:numPulse .45s ease}
+.return-chip{display:inline-block;margin-top:7px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;line-height:1.7;background:#EEE4D4;color:var(--ink-soft);transition:background .3s, color .3s;font-variant-numeric:tabular-nums}
+.return-chip.is-up{background:var(--tomato-soft);color:var(--up)}
+.return-chip.is-down{background:var(--sage-soft);color:var(--down)}
+.return-chip.is-flat{background:#EEE4D4;color:#7C6A5B}
+.ledger-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ledger-stats > div{background:rgba(255,252,245,.78);border:1px solid #EADCC8;border-radius:12px;padding:9px 11px;min-width:0}
+.ledger-stats > div > span{display:block;font-size:11px;color:var(--muted);line-height:1.6}
+.ledger-stats strong{display:block;font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:1px;white-space:nowrap;letter-spacing:0;line-height:1.6}
+.ledger-stats strong span{display:inline;font:inherit;color:inherit;line-height:inherit}
+.holding-box{display:grid;gap:5px;margin-top:11px;padding-top:11px;border-top:1px dashed #DCCBB2}
+.holding-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;line-height:1.65;color:var(--ink);font-variant-numeric:tabular-nums}
+.holding-row strong{font-weight:700;color:var(--ink)}
+.holding-row.muted{font-size:11.5px;color:var(--muted)}
+.holding-row.muted span:last-child{font-weight:600;color:var(--ink-soft)}
+.holding-row.muted span:last-child.is-up{color:var(--up)}
+.holding-row.muted span:last-child.is-down{color:var(--down)}
+.trade-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.trade-btn{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:11px 12px;border-radius:14px;cursor:pointer;text-align:left;transition:transform .18s ease, background .2s ease, opacity .2s ease, box-shadow .2s ease, border-color .2s ease;line-height:1.45;min-width:0}
+.trade-btn .trade-main{font-size:14px;font-weight:700;white-space:nowrap}
+.trade-btn small{font-size:10px;font-weight:500;opacity:.82;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:0}
+.trade-btn.buy{background:var(--tomato);color:#FFF8ED;border:1.5px solid var(--tomato);box-shadow:0 9px 18px -10px rgba(188,79,47,.7)}
+.trade-btn.buy:hover:not(:disabled){background:var(--tomato-dark);border-color:var(--tomato-dark);transform:translateY(-2px)}
+.trade-btn.sell{background:transparent;color:var(--sage-dark);border:1.5px solid rgba(73,104,79,.42)}
+.trade-btn.sell:hover:not(:disabled){background:var(--sage-soft);transform:translateY(-2px)}
+.trade-btn:active:not(:disabled){transform:translateY(0) scale(.985)}
+.trade-btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.trade-btn.buy:disabled{background:#D9B9A8;border-color:#D9B9A8;color:#FFF6EC}
+.trade-hint{font-size:11px;line-height:1.7;color:var(--muted);margin-top:9px;min-height:36px;transition:color .2s ease}
+.trade-hint.is-warn{color:#A34227}
+.trade-hint.is-ok{color:var(--sage-dark)}
+.next-day-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:8px;padding:13px 16px;border:0;border-radius:14px;background:var(--ink);color:#FFF6E6;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 10px 20px -12px rgba(59,42,32,.8);transition:background .2s ease, transform .2s ease, box-shadow .2s ease;line-height:1.5}
+.next-day-btn .icon{width:17px;height:17px;stroke-width:2.2;transition:transform .2s ease}
+.next-day-btn:hover{background:#2B1E16;transform:translateY(-2px);box-shadow:0 14px 24px -12px rgba(59,42,32,.8)}
+.next-day-btn:hover .icon{transform:translateX(3px)}
+.next-day-btn:active{transform:translateY(0)}
+.next-day-btn.is-last{background:var(--tomato);box-shadow:0 10px 20px -12px rgba(188,79,47,.8)}
+.next-day-btn.is-last:hover{background:var(--tomato-dark)}
+.next-day-btn:disabled{opacity:.5;cursor:default;transform:none;background:var(--ink);box-shadow:none}
+.log-wrap{margin-top:15px;padding-top:12px;border-top:1px dashed #DCCBB2}
+.log-head{display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.03em;line-height:1.6}
+.trade-log{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:5px;max-height:168px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#D6C1A4 transparent;padding-right:2px}
+.trade-log::-webkit-scrollbar{width:5px}
+.trade-log::-webkit-scrollbar-thumb{background:#D6C1A4;border-radius:99px}
+.trade-log li{font-size:11.5px;line-height:1.7;color:var(--ink-soft);background:rgba(255,252,246,.72);border-radius:9px;padding:6px 9px;display:flex;gap:6px;align-items:flex-start;animation:softFade .3s ease}
+.trade-log li .log-day{color:var(--tomato);font-weight:700;white-space:nowrap;flex:none}
+.trade-log li.log-empty{display:block;background:transparent;padding:2px 0;color:var(--muted);font-style:normal}
+
+.market{min-width:0}
+.stock-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.stock-id{display:flex;align-items:center;gap:11px;min-width:0}
+.stock-avatar{width:45px;height:45px;flex:none;border-radius:14px;background:var(--tomato-soft);color:var(--tomato);display:grid;place-items:center;font-size:23px}
+.stock-avatar .icon{width:25px;height:25px}
+.stock-name{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-family:var(--serif);font-size:19.5px;font-weight:900;line-height:1.4;color:var(--ink);letter-spacing:.01em}
+.stock-name > span{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.03em;background:#F1E3CD;color:#8A6B4A;padding:2px 7px;border-radius:999px;line-height:1.6}
+.stock-code{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:2px;letter-spacing:.01em}
+.stock-quote{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-left:auto}
+.stock-price{display:inline-flex;align-items:baseline;gap:2px;font-family:var(--serif);line-height:1.1;font-variant-numeric:tabular-nums}
+.stock-price small{font-size:17px;font-weight:700;color:var(--ink-soft);font-family:var(--sans)}
+.stock-price strong{font-size:36px;font-weight:900;letter-spacing:-.01em;color:var(--ink);transition:color .25s ease}
+.stock-price strong.is-up{color:var(--up)}
+.stock-price strong.is-down{color:var(--down)}
+.change-chip{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;line-height:1.7;white-space:nowrap;background:#EEE4D4;color:#7C6A5B;transition:background .3s, color .3s;font-variant-numeric:tabular-nums}
+.change-chip.is-up{background:var(--tomato-soft);color:var(--up)}
+.change-chip.is-down{background:var(--sage-soft);color:var(--down)}
+.change-chip.is-flat{background:#EEE4D4;color:#7C6A5B}
+.chart-wrap{margin-top:15px;background:#FBF5EB;border:1px solid #E9DAC4;border-radius:20px;padding:13px 12px 8px;min-width:0}
+.chart-caption{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);line-height:1.6;padding:0 5px;letter-spacing:.02em}
+.price-chart{width:100%;height:250px;display:block;overflow:visible;margin-top:2px}
+.price-chart text{font-family:var(--sans);font-size:11px;fill:#947E6A}
+.price-chart .grid-line{stroke:#E7D8C3;stroke-width:1;stroke-dasharray:2 5}
+.price-chart .chart-axis{stroke:#D9C7AF;stroke-width:1}
+.price-chart .price-area{fill:url(#priceAreaGrad)}
+.price-chart .price-line{fill:none;stroke:var(--tomato);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.price-chart .price-dot{fill:#FFFBF3;stroke:var(--tomato);stroke-width:2.2}
+.price-chart .price-dot-current{fill:var(--tomato);stroke:#FFFBF3;stroke-width:3;filter:drop-shadow(0 2px 3px rgba(155,61,34,.35))}
+.price-chart .price-halo{fill:rgba(188,79,47,.1)}
+.price-chart .price-label-bg{fill:var(--tomato)}
+.price-chart .price-label-text{fill:#FFF8EC;font-size:10.5px;font-weight:700}
+.price-chart .avg-cost-line{stroke:var(--sage-dark);stroke-width:1.4;stroke-dasharray:5 5;opacity:.8}
+.price-chart .avg-cost-text{fill:var(--sage-dark);font-weight:700;font-size:10px}
+.price-chart .chart-empty{fill:#A28C77;font-size:12px}
+.price-chart .chart-today-band{fill:rgba(241,184,91,.14)}
+.price-chart .chart-today-text{fill:#A16834;font-size:10px;font-weight:600}
+
+.news-card{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:15px 17px;border-radius:19px;background:#FBF5EA;border:1px solid #E9DAC4;border-left:4px solid #D7C3A6;transition:background .35s ease, border-color .35s ease;min-height:104px}
+.news-card.is-up{background:#FDF2E9;border-color:#F0D5C3;border-left-color:var(--tomato)}
+.news-card.is-down{background:#F1F5EC;border-color:#D2E0CD;border-left-color:var(--sage-dark)}
+.news-card.is-fresh{animation:newsIn .55s cubic-bezier(.2,.7,.2,1) both}
+.news-icon{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;background:#F0E4D2;color:#8A6B4A;font-size:21px;transition:background .3s, color .3s}
+.news-icon .icon{width:22px;height:22px}
+.news-card.is-up .news-icon{background:var(--tomato-soft);color:var(--tomato)}
+.news-card.is-down .news-icon{background:var(--sage-soft);color:var(--sage-dark)}
+.news-body{min-width:0}
+.news-meta{font-size:10.5px;color:var(--muted);letter-spacing:.07em;line-height:1.7}
+.news-title{font-size:15.5px;font-weight:700;line-height:1.65;color:var(--ink);margin-top:1px}
+.news-text{font-size:12.5px;line-height:1.82;color:var(--ink-soft);margin-top:3px}
+
+.sim-result{margin-top:24px;background:linear-gradient(145deg,#FBF1E0,#F7E9D2);border:1px solid #E5D1B2;border-radius:26px;padding:clamp(20px,3vw,34px);position:relative;overflow:hidden;animation:resultIn .65s cubic-bezier(.2,.7,.2,1) both}
+.sim-result[hidden]{display:none}
+.sim-result::after{content:"";position:absolute;right:-80px;bottom:-120px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(188,79,47,.12);box-shadow:0 0 0 36px rgba(188,79,47,.04), 0 0 0 72px rgba(188,79,47,.025);pointer-events:none}
+.sim-result > *{position:relative;z-index:1}
+.result-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.result-kicker{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--tomato);background:var(--tomato-soft);padding:3px 10px;border-radius:999px;line-height:1.7}
+.result-title{font-family:var(--serif);font-size:clamp(23px,2.8vw,32px);font-weight:900;line-height:1.4;color:var(--ink);margin-top:8px;letter-spacing:.005em;outline:none}
+.result-sub{font-size:13.5px;line-height:1.8;color:var(--ink-soft);margin-top:5px}
+.result-stamp{width:88px;height:88px;flex:none;border-radius:50%;border:2px solid rgba(188,79,47,.58);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:17px;color:var(--tomato);line-height:1.35;transform:rotate(8deg);box-shadow:inset 0 0 0 4px #F8EDDB, inset 0 0 0 5px rgba(188,79,47,.3);opacity:.85;letter-spacing:.05em}
+.result-stamp span{font-size:13px;letter-spacing:.14em}
+.result-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:20px}
+.rs-card{display:flex;flex-direction:column;gap:2px;background:rgba(255,252,244,.8);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 24px -20px rgba(72,43,24,.45);border-radius:15px;padding:13px 14px;min-width:0}
+.rs-card small{font-size:11px;color:var(--muted);line-height:1.65}
+.rs-card strong{font-family:var(--serif);font-size:22px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.35;letter-spacing:-.005em;white-space:nowrap}
+.rs-card span{font-size:11.5px;color:var(--ink-soft);font-weight:500;line-height:1.65;font-variant-numeric:tabular-nums}
+.rs-card.is-up strong{color:var(--up)}
+.rs-card.is-down strong{color:var(--down)}
+.result-insights{list-style:none;padding:0;margin:17px 0 0;display:grid;gap:7px}
+.result-insights li{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.85;color:var(--ink-soft)}
+.result-insights li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tomato);flex:none;margin-top:9px}
+.result-insights li strong{color:var(--ink);font-weight:700}
+.result-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+.result-actions p{flex:1;min-width:230px;font-size:11.5px;line-height:1.8;color:var(--muted);margin:0}
+.sim-disclaimer{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.8;color:var(--muted);margin-top:17px}
+.sim-disclaimer .icon{width:15px;height:15px;margin-top:4px;flex:none;opacity:.8}
+
+/* =========================================================
+   04 风险清单
+   ========================================================= */
+.safety-section{padding-top:90px}
+.safety-section .section-head{text-align:center;margin-left:auto;margin-right:260px;margin-bottom:38px}
+.safety-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:22px;align-items:stretch}
+.calm-card{
+  position:relative;overflow:hidden;border-radius:29px;padding:clamp(21px,2.8vw,32px);color:#FFF7EA;
+  background:
+    radial-gradient(320px 240px at 100% 0%, rgba(241,184,91,.18), transparent 70%),
+    linear-gradient(155deg,#42604C 0%, #334C3B 55%, #2C4234 100%);
+  box-shadow:0 28px 54px -36px rgba(41,61,48,.85), inset 0 1px 0 rgba(255,255,255,.09);
+}
+.calm-card::after{content:"";position:absolute;right:-70px;bottom:-90px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(255,247,234,.08);box-shadow:0 0 0 28px rgba(255,247,234,.03), 0 0 0 56px rgba(255,247,234,.02);pointer-events:none}
+.calm-head,.checklist,.calm-status{position:relative;z-index:1}
+.calm-tag{display:inline-block;background:rgba(255,247,234,.12);border:1px solid rgba(255,247,234,.14);color:#F7D18B;font-size:10.5px;font-weight:600;letter-spacing:.13em;padding:3px 10px;border-radius:999px;line-height:1.7}
+.calm-head h3{font-family:var(--serif);font-size:clamp(24px,2.5vw,30px);font-weight:900;line-height:1.4;color:#FFF8EB;margin-top:11px;letter-spacing:.005em}
+.calm-head p{font-size:12.5px;color:rgba(255,247,234,.64);margin-top:4px;line-height:1.7}
+.checklist{display:grid;gap:8px;margin-top:17px}
+.check-item{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:rgba(255,248,235,.065);border:1px solid rgba(255,248,235,.14);border-radius:15px;padding:12px 13px;cursor:pointer;transition:background .2s ease, border-color .2s ease, transform .2s ease;appearance:none}
+.check-item:hover{background:rgba(255,248,235,.105);border-color:rgba(255,248,235,.24)}
+.check-item:active{transform:scale(.995)}
+.check-box{width:21px;height:21px;flex:none;border-radius:6px;border:1.5px solid rgba(255,247,234,.48);display:grid;place-items:center;margin-top:2px;color:transparent;transition:all .2s ease;background:rgba(0,0,0,.06)}
+.check-box .icon{width:13px;height:13px;stroke-width:3}
+.check-item > span:last-child{display:flex;flex-direction:column;gap:2px}
+.check-item strong{font-size:14px;font-weight:600;line-height:1.6;color:#FFF7EA;letter-spacing:.005em}
+.check-item small{font-size:11.5px;font-weight:400;line-height:1.72;color:rgba(255,247,234,.6)}
+.check-item[aria-checked="true"]{background:rgba(241,184,91,.15);border-color:rgba(241,184,91,.5)}
+.check-item[aria-checked="true"] .check-box{background:#F1B85B;border-color:#F1B85B;color:#2F4736}
+.check-item[aria-checked="true"] strong{color:#FFF0D2}
+.check-item[aria-checked="true"] small{color:rgba(255,247,234,.72)}
+.calm-status{margin-top:15px;padding-top:13px;border-top:1px solid rgba(255,248,235,.15)}
+.calm-progress{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11.5px;color:rgba(255,247,234,.72);line-height:1.7}
+.calm-bar{width:150px;height:6px;border-radius:99px;background:rgba(255,248,235,.14);overflow:hidden;flex:none}
+.calm-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#F1B85B,#F8DCA4);transition:width .4s cubic-bezier(.2,.7,.2,1)}
+#calmMessage{margin-top:8px;font-size:14px;font-weight:500;line-height:1.7;color:#FFF1D4;min-height:48px}
+.calm-status.is-done #calmMessage{color:#F7D18B}
+
+.safety-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.safety-card{display:flex;flex-direction:column;align-items:flex-start;background:var(--cream);border:1px solid #E9D9C3;border-radius:23px;padding:20px 19px 19px;box-shadow:0 14px 32px -26px rgba(72,43,24,.42);transition:transform .25s ease, box-shadow .25s ease;min-width:0}
+.safety-card:hover{transform:translateY(-4px);box-shadow:0 22px 38px -26px rgba(72,43,24,.46)}
+.safety-icon{width:46px;height:46px;flex:none;border-radius:15px;background:var(--honey-soft);color:#94601F;display:grid;place-items:center;margin-bottom:12px;font-size:23px}
+.safety-icon .icon{width:24px;height:24px}
+.mini-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.04em;color:#9A6333;background:#F8EAD5;border-radius:999px;padding:2px 8px;line-height:1.7;margin-bottom:6px}
+.safety-card h3{font-family:var(--serif);font-size:20px;font-weight:900;line-height:1.45;color:var(--ink);margin-bottom:4px}
+.safety-card p{font-size:13px;line-height:1.82;color:var(--ink-soft)}
+.scam-note{display:flex;align-items:flex-start;gap:10px;margin-top:18px;padding:14px 17px;background:#FBF0D9;border:1px solid #EFD9AE;border-radius:16px;color:#6C4B22}
+.scam-note .icon{width:22px;height:22px;color:#B4741E;margin-top:3px}
+.scam-note p{font-size:13px;line-height:1.82}
+.scam-note strong{color:#573A15;font-weight:700}
+.rules-block{margin-top:22px;background:var(--cream);border:1px solid #E9D9C3;border-radius:27px;padding:clamp(21px,3vw,36px);box-shadow:0 26px 52px -42px rgba(72,43,24,.45)}
+.rules-kicker{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--sage-dark);background:var(--sage-soft);padding:3px 10px;border-radius:999px;line-height:1.7}
+.rules-head h3{font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:900;line-height:1.5;color:var(--ink);margin-top:10px;letter-spacing:.005em}
+.rules-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:19px}
+.rule{display:flex;flex-direction:column;gap:11px;align-items:flex-start;background:#FBF4E8;border:1px solid #EDDFCB;border-radius:17px;padding:16px 15px;min-width:0}
+.rule-badge{display:inline-flex;align-items:center;justify-content:center;min-width:43px;height:40px;width:max-content;padding:0 11px;border-radius:12px;background:var(--cream);border:1px solid #E5D2B9;color:var(--tomato);font-family:Georgia,"Times New Roman",serif;font-weight:800;font-size:14px;letter-spacing:.01em;line-height:1;box-shadow:0 5px 10px -8px rgba(72,43,24,.4)}
+.rule-badge .icon{width:20px;height:20px;stroke-width:2}
+.rule strong{display:block;font-size:14.5px;font-weight:700;line-height:1.5;color:var(--ink);margin-bottom:4px}
+.rule p{font-size:12px;line-height:1.8;color:var(--ink-soft)}
+.rules-foot{font-size:11.5px;line-height:1.8;color:var(--muted);margin-top:14px}
+
+/* =========================================================
+   收尾 & 页脚
+   ========================================================= */
+.closing{padding:10px 0 84px}
+.closing-card{
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:28px;
+  border-radius:36px;padding:clamp(28px,5vw,62px);
+  background:linear-gradient(135deg,#E9A555 0%, #F2BE74 52%, #F6D5A1 100%);
+  box-shadow:0 32px 60px -36px rgba(138,84,30,.6), inset 0 1px 0 rgba(255,255,255,.3);
+}
+.closing-card::before{content:"";position:absolute;right:-100px;top:-110px;width:430px;height:430px;border-radius:50%;background:repeating-radial-gradient(circle at center, rgba(255,250,240,.24) 0 2px, transparent 2px 34px);opacity:.65;pointer-events:none}
+.closing-card::after{content:"";position:absolute;left:38%;bottom:-110px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle, rgba(255,250,240,.28), transparent 68%);pointer-events:none}
+.closing-copy{position:relative;z-index:1;max-width:650px}
+.closing-copy h2{font-family:var(--serif);font-size:clamp(31px,4vw,48px);font-weight:900;line-height:1.28;color:#392415;letter-spacing:-.01em;margin-top:10px}
+.closing-copy p{font-size:15.5px;line-height:1.95;color:#57371E;margin-top:14px;max-width:580px}
+.closing-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:23px}
+.closing-actions .btn-primary{background:#3B2A20;box-shadow:0 14px 26px -14px rgba(56,35,20,.75), inset 0 -2px 0 rgba(0,0,0,.15)}
+.closing-actions .btn-primary:hover{background:#2C1E16}
+.text-link{font-size:13.5px;font-weight:700;color:#4A2D18;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;transition:color .2s}
+.text-link:hover{color:#2B1A0E}
+.closing-seal{position:relative;z-index:1;flex:none;width:160px;height:160px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4B2E1A;border:2px solid rgba(75,46,26,.58);box-shadow:inset 0 0 0 5px rgba(244,204,146,.9), inset 0 0 0 6px rgba(75,46,26,.32);transform:rotate(7deg);text-align:center;background:rgba(255,244,222,.1)}
+.closing-seal .icon{width:33px;height:33px;margin-bottom:4px;stroke-width:2}
+.closing-seal strong{font-family:var(--serif);font-size:22px;font-weight:900;line-height:1.28;letter-spacing:.07em}
+.closing-seal small{font-size:9.5px;letter-spacing:.1em;margin-top:7px;opacity:.82;font-weight:600}
+
+.site-footer{background:#2A211B;color:#D9C9B8;padding:42px 0 24px}
+.footer-top{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.09)}
+.footer-brand{display:flex;align-items:center;gap:11px}
+.footer-brand .brand-mark{background:#F1B85B;color:#2A211B;box-shadow:none;width:40px;height:40px}
+.footer-brand strong{display:block;font-family:var(--serif);font-size:16px;font-weight:800;color:#FFF3E2;line-height:1.5;letter-spacing:.02em}
+.footer-brand p{font-size:11.5px;color:#A69482;line-height:1.6;margin-top:2px}
+.footer-nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px}
+.footer-nav a{font-size:12.5px;color:#D3C1AD;transition:color .2s}
+.footer-nav a:hover{color:#F1B85B}
+.disclaimer{font-size:11.5px;line-height:1.9;color:#9B8977;margin-top:19px}
+.footer-small{font-size:11px;line-height:1.8;color:#7E6E60;margin-top:11px}
+.footer-small span{margin:0 7px;color:#5D5045}
+
+/* =========================================================
+   动效关键帧
+   ========================================================= */
+@keyframes heroRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes heroVisualIn{from{opacity:0;transform:translateY(18px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes cloudFloat{from{transform:translateX(-9px)}to{transform:translateX(11px)}}
+@keyframes treeSway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.2deg)}}
+@keyframes leafDrift{0%{transform:translate(0,0) rotate(-10deg)}50%{transform:translate(9px,13px) rotate(24deg)}100%{transform:translate(-6px,24px) rotate(60deg)}}
+@keyframes catBreathe{0%,100%{transform:translate(242px,432px) scaleY(1)}50%{transform:translate(242px,432px) scaleY(1.018)}}
+@keyframes tailFlick{from{transform:rotate(-4deg)}to{transform:rotate(7deg)}}
+@keyframes plantSway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.8deg)}}
+@keyframes signSwing{from{transform:rotate(-1deg)}to{transform:rotate(1.1deg)}}
+@keyframes floatCard{0%,100%{transform:rotate(2.2deg) translateY(0)}50%{transform:rotate(1.4deg) translateY(-7px)}}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(188,79,47,.5)}70%{box-shadow:0 0 0 6px rgba(188,79,47,0)}100%{box-shadow:0 0 0 0 rgba(188,79,47,0)}}
+@keyframes pulseSage{0%{box-shadow:0 0 0 0 rgba(120,148,117,.5)}70%{box-shadow:0 0 0 5px rgba(120,148,117,0)}100%{box-shadow:0 0 0 0 rgba(120,148,117,0)}}
+@keyframes scrollWheel{0%{opacity:0;transform:translateY(-2px)}35%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
+@keyframes cellPop{0%{transform:scale(1)}45%{transform:scale(1.55);border-radius:6px}100%{transform:scale(1)}}
+@keyframes nudgeArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}
+@keyframes orderIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes softFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes newsIn{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes numPulse{0%{transform:scale(1)}45%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes resultIn{from{opacity:0;transform:translateY(14px) scale(.992)}to{opacity:1;transform:none}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* =========================================================
+   响应式
+   ========================================================= */
+@media (max-width: 1060px){
+  .nav-links{gap:20px}
+  .basics-grid{gap:38px}
+  .hero-price-card{right:0}
+  .hero-note{left:-6px}
+  .safety-section .section-head{margin-right:0}
+}
+@media (max-width: 980px){
+  .hero-grid{grid-template-columns:1fr;gap:8px}
+  .hero{padding-top:18px}
+  .hero-copy{text-align:left;max-width:720px}
+  .hero-lead{max-width:640px}
+  .hero-visual{max-width:560px;margin:14px auto 0}
+  .hero-note{left:4px}
+  .hero-price-card{right:16px}
+  .scroll-cue{margin-top:18px}
+  .basics-grid{grid-template-columns:1fr;gap:42px}
+  .basics-copy{max-width:760px}
+  .cert-wrap{max-width:610px;width:100%;margin:0 auto}
+  .forces-grid{grid-template-columns:1fr 1fr}
+  .forces-grid .force-card:last-child{grid-column:1 / -1}
+  .night-bottom{grid-template-columns:1fr}
+  .sim-grid{grid-template-columns:1fr}
+  .market{order:-1}
+  .ledger{order:2}
+  .sim-head{align-items:flex-start}
+  .ledger-stats{grid-template-columns:1fr 1fr}
+  .safety-grid{grid-template-columns:1fr;gap:18px}
+  .safety-cards{grid-template-columns:1fr 1fr}
+  .calm-card{padding:28px}
+  .checklist{grid-template-columns:1fr 1fr}
+  .check-item{padding:13px 14px}
+  .calm-status{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .calm-progress{flex:1;min-width:210px}
+  .calm-bar{flex:1}
+  #calmMessage{flex-basis:100%;margin-top:0;min-height:0}
+}
+@media (max-width: 860px){
+  .nav-links{display:none}
+  .rule{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+  .rule-badge{grid-row:1}
+}
+@media (max-width: 760px){
+  .wrap,.wrap.wide{width:calc(100% - 32px)}
+  .section{padding:72px 0}
+  .night-section{padding:46px 0 64px}
+  .hero h1{font-size:clamp(45px,12.6vw,70px);margin-top:18px}
+  .hero-kicker{font-size:11.5px;padding:6px 13px 6px 11px}
+  .hero-lead{margin-top:20px}
+  .section-head{margin-bottom:32px}
+  .section-lead{font-size:15.5px;line-height:1.9}
+  .night-panel{border-radius:29px;padding:22px 16px 26px}
+  .night-head{padding:0 4px}
+  .night-lead{font-size:15px}
+  .auction-card{padding:16px 13px;border-radius:21px}
+  .auction-head{flex-direction:column;gap:10px}
+  .auction-price-box{text-align:left;width:100%}
+  .ap-label{justify-content:flex-start}
+  .ap-row{justify-content:flex-start}
+  .ap-price strong{font-size:35px}
+  .orderbook{grid-template-columns:1fr;gap:13px}
+  .match-mid{flex-direction:row;flex-wrap:wrap;justify-content:center;padding-top:2px;gap:8px 10px}
+  .match-arrows{display:none}
+  .match-mid small{flex-basis:100%;font-size:10.5px}
+  .match-mid small br{display:none}
+  .match-btn{padding:10px 24px;font-size:14px}
+  .order{padding:10px 12px}
+  .forces-grid{grid-template-columns:1fr;gap:11px}
+  .forces-grid .force-card:last-child{grid-column:auto}
+  .force-card{padding:19px 18px 17px}
+  .force-icon{margin-bottom:11px}
+  .night-quote{font-size:16px;padding:18px 18px}
+  .value-note{padding:18px}
+  .sim-card{border-radius:25px;padding:17px 14px 18px}
+  .sim-title h3{font-size:22px}
+  .sim-logo{width:44px;height:44px;border-radius:13px}
+  .sim-head{padding-bottom:16px}
+  .sim-grid{margin-top:16px;gap:14px}
+  .price-chart{height:220px}
+  .stock-price strong{font-size:32px}
+  .stock-name{font-size:18px}
+  .ledger{padding:17px 15px 15px}
+  .news-card{padding:13px 14px}
+  .result-stats{grid-template-columns:1fr 1fr}
+  .result-stamp{width:70px;height:70px;font-size:14px}
+  .result-stamp span{font-size:11px}
+  .result-insights li{font-size:13px}
+  .safety-cards{grid-template-columns:1fr 1fr;gap:11px}
+  .safety-card{padding:17px 15px}
+  .safety-card h3{font-size:19px}
+  .checklist{grid-template-columns:1fr}
+  .calm-card{padding:22px 17px}
+  .rules-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .rule{display:flex;flex-direction:column;gap:9px;padding:14px 13px}
+  .closing{padding-bottom:64px}
+  .closing-card{border-radius:28px;flex-direction:column;align-items:flex-start;gap:22px}
+  .closing-seal{width:132px;height:132px;align-self:flex-end;margin-top:-8px}
+  .closing-seal strong{font-size:19px}
+  .closing-seal .icon{width:28px;height:28px}
+  .footer-top{align-items:flex-start;flex-direction:column;gap:16px}
+  .site-footer{padding-top:34px}
+}
+@media (max-width: 560px){
+  .nav-cta{padding:8px 14px;font-size:12.5px}
+  .brand-mark{width:39px;height:39px;border-radius:13px}
+  .brand-text b{font-size:19px}
+  .hero-actions{gap:10px}
+  .hero-actions .btn{padding:13px 20px;font-size:14.5px}
+  .hero-facts{gap:8px 14px}
+  .hero-facts li{font-size:12.5px}
+  .hero-visual{max-width:470px}
+  .hero-price-card{width:168px;padding:11px 12px 10px;top:4px;right:-2px;border-radius:16px}
+  .hpc-name{font-size:10px}
+  .hpc-badge{font-size:8.5px;padding:2px 5px}
+  .hpc-value strong{font-size:24px}
+  .hpc-change{font-size:10px;padding:2px 6px}
+  .hpc-spark{height:28px}
+  .hpc-foot{font-size:9px}
+  .hero-note{font-size:15.5px;padding:11px 13px 10px;left:0;bottom:8px}
+  .hero-note .note-tape{width:44px;height:15px;top:-8px}
+  .scroll-cue{margin-top:20px}
+  .basics-grid{gap:32px}
+  .basics-copy .lead{font-size:15.5px;line-height:1.9}
+  .source-card{padding:15px 14px;gap:12px}
+  .source-icon{width:40px;height:40px;border-radius:13px}
+  .source-card h3{font-size:15px}
+  .source-card p{font-size:13px}
+  .key-note p{font-size:15.5px}
+  .cert-card{padding:22px 16px 18px;border-radius:22px}
+  .cert-top h3{font-size:22px}
+  .cert-overline{font-size:8px;letter-spacing:.11em}
+  .cert-no{font-size:10px;padding:3px 7px}
+  .cert-seal{width:88px;height:88px}
+  .cert-seal b{font-size:10.5px;letter-spacing:.08em}
+  .cert-seal small{font-size:7px}
+  .cert-seal .icon{width:20px;height:20px}
+  .cert-owner{gap:8px}
+  .bun-panel{padding:13px 12px 11px}
+  .bun-head{font-size:11px}
+  .bun-grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+  .bun-hint{display:none}
+  .bun-grid .bun{border-radius:5px}
+  .quick-picks button{padding:5px 10px;font-size:12px}
+  .earning-box{padding:12px 11px;gap:9px}
+  .earning-icon{width:33px;height:33px;border-radius:11px}
+  .earning-line strong{font-size:16px}
+  .trade-btn{padding:10px 10px}
+  .trade-btn .trade-main{font-size:13px}
+  .trade-btn small{font-size:9.5px}
+  .result-title{font-size:22px}
+  .result-actions{gap:12px}
+  .safety-cards{grid-template-columns:1fr}
+  .safety-card{padding:19px 17px}
+  .rules-grid{grid-template-columns:1fr}
+  .rule{display:grid;grid-template-columns:auto 1fr;gap:11px}
+  .closing-card{padding:26px 20px}
+  .closing-copy p{font-size:14.5px}
+  .closing-actions{gap:14px}
+  .closing-actions .btn{padding:13px 18px;font-size:14px}
+  .sim-meta{gap:5px}
+  .day-counter{margin-left:0}
+  .result-stamp{display:none}
+}
+@media (max-width: 380px){
+  .hero-price-card{width:150px;right:-6px}
+  .hpc-spark{display:none}
+  .orderbook{gap:10px}
+  .quick-picks button{padding:4px 8px;font-size:11px}
+  .price-chart{height:200px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .js .reveal{opacity:1;transform:none}
+  .sun-rays{display:none}
+}
+
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+  <!-- 图标小仓库：全部内联，离线可用 -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13C12 8.8 9.3 6.1 5 6c0 4.4 2.7 7 7 7Z"/><path d="M12 11.5c0-4.3 2.7-7 7-7 0 4.4-2.7 7-7 7Z"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="m8.5 8 3.5 4 3.5-4M12 12v5.2M9 13.2h6M9 15.2h6"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17.5 8.5 12l3.5 3.5L20 7"/><path d="M15 7h5v5"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4.5 9.5V20h15V9.5"/><path d="M3 9.5c.8 1.4 2 2.1 3 2.1s2.2-.7 3-2.1c.8 1.4 2 2.1 3 2.1s2.2-.7 3-2.1c.8 1.4 2 2.1 3 2.1s2.2-.7 3-2.1"/><path d="M9 20v-5h6v5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2S4.3 15.7 4.3 9.9A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 7.7 2.8c0 5.8-7.7 10.3-7.7 10.3Z"/></symbol>
+    <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2.8 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2.8 14.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.7 20 6v6c0 4.8-3.3 8.2-8 9.5-4.7-1.3-8-4.7-8-9.5V6l8-3.3Z"/><path d="m8.4 12 2.4 2.4 4.8-5"/></symbol>
+    <symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M2.8 12.2C2.8 7 6.7 3 12 3s9.2 4 9.2 9.2H2.8Z"/><path d="M12 12.2v6.4a2.3 2.3 0 0 0 4.6 0M12 3v1.6"/></symbol>
+    <symbol id="i-basket" viewBox="0 0 24 24"><path d="M4 9.5h16l-2 9.5H6L4 9.5Z"/><path d="m8 9.5 4-6.2 4 6.2M9 13.3v2M12 13.3v2M15 13.3v2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.5 5.4 13.1h5.8L10.4 21.5 18.8 10h-5.9l.3-7.5Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7v5.3l3.5 2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10.7v5.5M12 7.5v.2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11.2A8 8 0 0 0 5.6 7L4 9M4 4.2V9h4.8M4 12.8A8 8 0 0 0 18.4 17l1.6-2M20 19.8V15h-4.8"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.8c.8 5.2 3.2 7.6 8.6 8.7-5.4 1.1-7.8 3.5-8.6 8.7-.8-5.2-3.2-7.6-8.6-8.7 5.4-1.1 7.8-3.5 8.6-8.7Z"/><path d="M19 2v3M17.5 3.5h3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.2 4.2 0 0 1-.7-8.3 5.8 5.8 0 0 1 11.1 1.2 3.6 3.6 0 0 1-.4 7.1H7Z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 10h16v10H4V10ZM3 6.5h18V10H3V6.5ZM12 6.5V20"/><path d="M12 6.5C10.5 3.5 6.8 2.7 6.8 5.3c0 2 3.2 1.2 5.2 1.2Zm0 0c1.5-3 5.2-3.8 5.2-1.2 0 2-3.2 1.2-5.2 1.2Z"/></symbol>
+    <symbol id="i-chestnut" viewBox="0 0 24 24"><path d="M12 3.8c3.7 2.4 6 5.6 5.3 9.1-.6 2.8-2.8 4.5-5.3 4.5s-4.7-1.7-5.3-4.5C6 9.4 8.3 6.2 12 3.8Z" fill="currentColor" stroke="none"/><path d="M8.3 11.8c2.4-.7 5-.7 7.4 0" stroke="#FFF8ED" stroke-width="1.4" fill="none"/><path d="M12 3.4c0-1.3.4-2.1 1.2-2.6" stroke="currentColor" stroke-width="1.7" fill="none"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5V8"/><path d="M4 7.5V18a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 18v-2"/><path d="M20 10h-4.5a2.3 2.3 0 0 0 0 4.6H20V10Z"/></symbol>
+    <symbol id="i-seed" viewBox="0 0 24 24"><path d="M12 21c0-6 2.5-9.3 7.5-11-.2 6-2.6 9.3-7.5 11Z"/><path d="M12 21C12 14.8 9.4 11.4 4 9.5c0 6.3 2.7 9.8 8 11.5Z"/><path d="M12 21v-6"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9.5 6.5C5.8 7.7 4 10.4 4 14.3V18h6v-6H7.2c.2-1.6 1-2.7 2.8-3.4l-.5-2.1Zm10 0c-3.7 1.2-5.5 3.9-5.5 7.8V18h6v-6h-2.8c.2-1.6 1-2.7 2.8-3.4l-.5-2.1Z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav wrap" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="慢慢懂 · 股票小课，回到开头">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-sprout"></use></svg></span>
+        <span class="brand-text"><b>慢慢懂</b><small>股票小课</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#basics"><span>01</span>买的是什么</a>
+        <a href="#pricing"><span>02</span>价格从哪来</a>
+        <a href="#lab"><span>03</span>模拟盘</a>
+        <a href="#safety"><span>04</span>避坑清单</a>
+      </div>
+      <a class="nav-cta" href="#lab">去模拟盘 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker"><span class="kicker-dot"></span>给普通人的炒股第一课<i></i>约 8 分钟</div>
+          <h1 id="heroTitle">炒股，<br>到底是怎么<br><span class="hero-mark">一回事？</span></h1>
+          <p class="hero-lead">别急着看 K 线。把它想成街角那家面包店：你出一份钱，成为小小股东；生意好坏、大家看好看衰，都会让它的身价起起落落。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#basics">先认识一家小店 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            <a class="btn btn-ghost" href="#lab"><svg class="icon" aria-hidden="true"><use href="#i-trend"></use></svg>直接去模拟盘</a>
+          </div>
+          <ul class="hero-facts" aria-label="课程特点">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>不用背公式</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>可以亲手试</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>不花真钱</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <svg class="hero-svg" viewBox="0 0 560 540" role="img" aria-label="暖阳下的一家栗子面包店，店里有刚出炉的面包，门口坐着一只打盹的橘猫，旁边放着一盆绿植。">
+            <defs>
+              <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#F5C775" stop-opacity=".42"/>
+                <stop offset="100%" stop-color="#F5C775" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="windowGlow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFF3C9" stop-opacity=".9"/>
+                <stop offset="100%" stop-color="#F4BD65" stop-opacity=".1"/>
+              </linearGradient>
+              <linearGradient id="doorGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8CA98A"/>
+                <stop offset="100%" stop-color="#6E8C6D"/>
+              </linearGradient>
+              <filter id="shopShadow" x="-20%" y="-20%" width="140%" height="160%">
+                <feDropShadow dx="0" dy="16" stdDeviation="10" flood-color="#5B321C" flood-opacity=".18"/>
+              </filter>
+              <clipPath id="awningClip"><path d="M141 244H437L455 298H121Z"/></clipPath>
+            </defs>
+
+            <!-- 背景光晕、太阳、云 -->
+            <circle cx="458" cy="112" r="100" fill="url(#sunHalo)"/>
+            <circle cx="286" cy="262" r="224" fill="#F3DAB4"/>
+            <circle cx="458" cy="106" r="56" fill="#F2B85B"/>
+            <g class="sun-rays" stroke="#E4A13D" stroke-width="4" stroke-linecap="round" opacity=".75">
+              <path d="M458 30v-10M458 192v-10M376 106h-10M550 106h-10M400 48l-7-7M523 171l-7-7M516 48l7-7M393 171l7-7"/>
+            </g>
+            <g class="cloud cloud-1" fill="#FFF9EE" opacity=".92">
+              <rect x="74" y="88" width="86" height="28" rx="14"/>
+              <circle cx="98" cy="88" r="19"/>
+              <circle cx="126" cy="80" r="24"/>
+              <circle cx="145" cy="94" r="15"/>
+            </g>
+            <g class="cloud cloud-2" fill="#FFF9EE" opacity=".75">
+              <rect x="404" y="186" width="72" height="22" rx="11"/>
+              <circle cx="426" cy="188" r="15"/>
+              <circle cx="447" cy="183" r="19"/>
+            </g>
+
+            <!-- 地面 -->
+            <ellipse cx="280" cy="482" rx="224" ry="31" fill="#E6C9A2"/>
+            <ellipse cx="280" cy="478" rx="194" ry="23" fill="#F0DBBC"/>
+            <path d="M56 500c93 14 358 15 458-2" fill="none" stroke="#D8B98E" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 10"/>
+
+            <!-- 店旁的树 -->
+            <g class="tree sway">
+              <path d="M78 473c8-52 6-118-1-172" fill="none" stroke="#8A583B" stroke-width="14" stroke-linecap="round"/>
+              <path d="M77 351c-15-22-27-38-37-58M78 335c19-18 35-31 52-42" fill="none" stroke="#8A583B" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="77" cy="180" r="56" fill="#839C76"/>
+              <circle cx="40" cy="232" r="37" fill="#97AD84"/>
+              <circle cx="122" cy="222" r="37" fill="#90A67F"/>
+              <circle cx="90" cy="135" r="36" fill="#96AC84"/>
+              <circle cx="133" cy="169" r="24" fill="#839C76"/>
+              <path d="M41 192c10-6 22-6 33 0M91 137c7-4 15-4 22 0M103 222c7-4 15-4 22 0" fill="none" stroke="#AEC19B" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+              <g fill="#E7A34B" stroke="#B36B2A" stroke-width="1.6">
+                <circle cx="50" cy="170" r="5.5"/><circle cx="108" cy="125" r="5"/><circle cx="131" cy="236" r="5"/><circle cx="64" cy="246" r="4.5"/><circle cx="96" cy="186" r="4.5"/>
+              </g>
+              <path d="M22 134c6-7 12-9 18-8-2 7-7 12-15 13Z" fill="#AFC199" transform="rotate(-20 31 136)"/>
+              <path d="M151 135c7-4 12-4 17-2-4 6-9 8-16 8Z" fill="#AFC199" transform="rotate(22 159 136)"/>
+            </g>
+
+            <!-- 招牌吊绳 -->
+            <path d="M214 172V211M356 172V211" stroke="#6F442E" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- 小店主体 -->
+            <g filter="url(#shopShadow)">
+              <rect x="145" y="210" width="278" height="263" rx="17" fill="#FFF1D8" stroke="#6F442E" stroke-width="4"/>
+              <path d="M405 473c8-6 13-14 13-24V229c0-8-4-15-11-19h-2Z" fill="#F4E1C2" opacity=".8"/>
+              <rect x="140" y="198" width="288" height="45" rx="17" fill="#C65B3E" stroke="#6F442E" stroke-width="4"/>
+              <path d="M164 222q14-11 28 0M211 222q14-11 28 0M258 222q14-11 28 0M305 222q14-11 28 0M352 222q14-11 28 0" fill="none" stroke="#F3B899" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+            </g>
+
+            <!-- 招牌 -->
+            <g class="sign-board">
+              <rect x="190" y="105" width="188" height="68" rx="14" fill="#FFF9EC" stroke="#6F442E" stroke-width="3.5"/>
+              <rect x="197" y="112" width="174" height="54" rx="9" fill="none" stroke="#D9B98D" stroke-width="1.2" stroke-dasharray="3 4"/>
+              <text x="284" y="141" text-anchor="middle" font-family="'Noto Serif SC','STSong','SimSun',serif" font-size="25" font-weight="900" fill="#3D2A1E" letter-spacing="1">栗子面包店</text>
+              <text x="284" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="8" font-weight="700" fill="#9A6B4C" letter-spacing="2.4">CHESTNUT BAKERY</text>
+              <circle cx="207" cy="137" r="3" fill="#D76943"/>
+              <circle cx="361" cy="137" r="3" fill="#D76943"/>
+            </g>
+
+            <!-- 橱窗 -->
+            <g>
+              <rect x="163" y="282" width="132" height="112" rx="13" fill="#8B5536" stroke="#6F442E" stroke-width="3.5"/>
+              <rect x="170" y="289" width="118" height="98" rx="9" fill="#F8D488"/>
+              <rect x="170" y="289" width="118" height="98" rx="9" fill="url(#windowGlow)"/>
+              <line x1="177" y1="342" x2="281" y2="342" stroke="#BD7E45" stroke-width="4" stroke-linecap="round"/>
+              <g stroke="#8A4A31" stroke-width="2.3" stroke-linejoin="round">
+                <ellipse cx="195" cy="329" rx="17" ry="12" fill="#D9874B"/>
+                <path d="M187 325c2 3 2 5 2 8M195 322c2 3 2 5 2 9M203 325c2 3 2 5 2 8" fill="none" stroke="#F5C789" stroke-width="2" stroke-linecap="round"/>
+                <g transform="rotate(-10 240 326)">
+                  <rect x="219" y="317" width="43" height="15" rx="7.5" fill="#EDB260"/>
+                  <path d="m229 322 4 5M239 322l4 5M249 322l4 5" fill="none" stroke="#FFF0CE" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <circle cx="266" cy="331" r="11" fill="#E5A55C"/>
+                <path d="M259 328c4 2 9 2 14 0" fill="none" stroke="#FFF0CE" stroke-width="2" stroke-linecap="round"/>
+                <rect x="185" y="362" width="24" height="20" rx="5" fill="#F4D8A5"/>
+                <path d="M190 362c0-7 14-7 14 0" fill="#E59A58"/>
+                <ellipse cx="230" cy="373" rx="17" ry="10" fill="#D98B4D"/>
+                <circle cx="258" cy="368" r="11" fill="#EDB260"/>
+                <path d="M251 371c4 2 10 2 14 0" fill="none" stroke="#C47A3D" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <path d="M190 292 220 292 188 380 177 380 177 331Z" fill="#FFFFFF" opacity=".22"/>
+              <line x1="170" y1="357" x2="288" y2="357" stroke="#B57640" stroke-width="2" opacity=".4"/>
+              <rect x="155" y="391" width="148" height="12" rx="6" fill="#A66242" stroke="#6F442E" stroke-width="3"/>
+            </g>
+
+            <!-- 拱形门 -->
+            <g>
+              <path d="M311 473V326c0-19 13-32 33-32h17c20 0 33 13 33 32v147Z" fill="url(#doorGrad)" stroke="#506A51" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M327 381v-50c0-16 10-27 27-27 14 0 25 8 27 22v55Z" fill="#F9D995" stroke="#506A51" stroke-width="3.5"/>
+              <path d="M336 381v-45c0-11 7-19 18-19s18 8 18 19v45Z" fill="#F1BF69" opacity=".55"/>
+              <rect x="340" y="336" width="33" height="20" rx="4" fill="#FFF9EC" stroke="#B8864C" stroke-width="1.2"/>
+              <text x="356.5" y="350" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="8.5" font-weight="700" fill="#8A4A31">营业中</text>
+              <path d="M350 310c8 2 15 8 19 18v28l-14-1Z" fill="#FFFFFF" opacity=".2"/>
+              <circle cx="389" cy="411" r="4" fill="#F1B85B" stroke="#506A51" stroke-width="2"/>
+              <path d="M331 426h62M331 442h62" stroke="#5D795D" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+              <rect x="298" y="470" width="112" height="13" rx="6" fill="#C77450" stroke="#6F442E" stroke-width="3"/>
+              <path d="M320 476h68" stroke="#E3A57B" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+            </g>
+
+            <!-- 条纹雨棚与扇贝边 -->
+            <g>
+              <rect x="145" y="314" width="278" height="16" fill="#744224" opacity=".1"/>
+              <g clip-path="url(#awningClip)">
+                <rect x="112" y="236" width="352" height="72" fill="#FFF4E1"/>
+                <g fill="#D56C49">
+                  <path d="M141 244h32l-15 56h-37Z"/>
+                  <path d="M203 244h32l-13 56h-35Z"/>
+                  <path d="M265 244h32l-12 56h-32Z"/>
+                  <path d="M327 244h32l-11 56h-29Z"/>
+                  <path d="M389 244h32l-9 56h-27Z"/>
+                </g>
+              </g>
+              <g>
+                <circle cx="137.7" cy="297" r="16.7" fill="#D56C49"/>
+                <circle cx="171.1" cy="297" r="16.7" fill="#FFF4E1"/>
+                <circle cx="204.5" cy="297" r="16.7" fill="#D56C49"/>
+                <circle cx="237.9" cy="297" r="16.7" fill="#FFF4E1"/>
+                <circle cx="271.3" cy="297" r="16.7" fill="#D56C49"/>
+                <circle cx="304.7" cy="297" r="16.7" fill="#FFF4E1"/>
+                <circle cx="338.1" cy="297" r="16.7" fill="#D56C49"/>
+                <circle cx="371.5" cy="297" r="16.7" fill="#FFF4E1"/>
+                <circle cx="404.9" cy="297" r="16.7" fill="#D56C49"/>
+                <circle cx="438.3" cy="297" r="16.7" fill="#FFF4E1"/>
+              </g>
+              <path d="M141 244H437M141 244 121 298M437 244 455 298" fill="none" stroke="#6F442E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+            </g>
+
+            <!-- 门口打盹的橘猫 -->
+            <g class="cat" transform="translate(242 432)">
+              <ellipse cx="4" cy="38" rx="34" ry="9" fill="#6F442E" opacity=".15"/>
+              <path class="cat-tail" d="M25 27c19 6 34-2 32-15-1-7-8-9-11-4" fill="none" stroke="#6F442E" stroke-width="11" stroke-linecap="round"/>
+              <path class="cat-tail" d="M25 27c19 6 34-2 32-15-1-7-8-9-11-4" fill="none" stroke="#E5A052" stroke-width="6.5" stroke-linecap="round"/>
+              <ellipse cx="4" cy="25" rx="26" ry="17" fill="#E7A355" stroke="#6F442E" stroke-width="3.2"/>
+              <path d="M-29 13-30 0l12 9ZM-10 10-3 0l4 14Z" fill="#E7A355" stroke="#6F442E" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="-18" cy="21" r="16" fill="#E7A355" stroke="#6F442E" stroke-width="3.2"/>
+              <path d="M-25 21q3.3 3.2 6.6 0M-13 21q3.3 3.2 6.6 0" fill="none" stroke="#6F442E" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="m-18 25 2 2 2-2M-16 27v2" fill="none" stroke="#6F442E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 12c1 4 0 8-2 11M16 13c1 4 0 8-2 11M26 17c0 3 0 6-2 9" fill="none" stroke="#B96E30" stroke-width="3" stroke-linecap="round"/>
+              <path d="M-28 28h-8M-28 31l-7 3" fill="none" stroke="#6F442E" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+            </g>
+
+            <!-- 门口绿植 -->
+            <g class="plant" transform="translate(464 392)">
+              <ellipse cx="24" cy="79" rx="35" ry="7" fill="#6F442E" opacity=".13"/>
+              <path d="M1 32h46l-6 47H7Z" fill="#D06644" stroke="#6F442E" stroke-width="3.5" stroke-linejoin="round"/>
+              <rect x="-4" y="25" width="55" height="12" rx="6" fill="#E18A62" stroke="#6F442E" stroke-width="3"/>
+              <path d="M24 26C22 8 19-8 10-20M25 26c0-18 6-32 17-43M25 25c-10-5-20-8-28-8M27 23c9-11 21-15 32-14" fill="none" stroke="#627F5D" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="9" cy="-21" rx="9" ry="16" transform="rotate(-33 9 -21)" fill="#88A17D" stroke="#557252" stroke-width="2.5"/>
+              <ellipse cx="42" cy="-17" rx="9" ry="16" transform="rotate(34 42 -17)" fill="#7E9975" stroke="#557252" stroke-width="2.5"/>
+              <ellipse cx="-3" cy="14" rx="8" ry="14" transform="rotate(-65 -3 14)" fill="#91A983" stroke="#557252" stroke-width="2.5"/>
+              <ellipse cx="59" cy="9" rx="8" ry="13" transform="rotate(68 59 9)" fill="#91A983" stroke="#557252" stroke-width="2.5"/>
+            </g>
+
+            <!-- 飘落的小叶子与星点 -->
+            <path class="float-leaf leaf-1" d="M112 332c8-8 16-9 23-7-3 8-10 14-20 14Z" fill="#D98A57"/>
+            <path class="float-leaf leaf-2" d="M457 304c4-8 11-11 18-11-1 7-6 13-13 15Z" fill="#8FA983"/>
+            <path d="M164 67l3.5 9 9 3.5-9 3.5-3.5 9-3.5-9-9-3.5 9-3.5Z" fill="#D86E4A"/>
+            <path d="M500 264l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5Z" fill="#E3A13E"/>
+            <circle cx="494" cy="348" r="4.5" fill="#D86E4A" opacity=".7"/>
+            <circle cx="53" cy="310" r="3.5" fill="#E3A13E"/>
+          </svg>
+
+          <div class="hero-price-card" aria-hidden="true">
+            <div class="hpc-head"><span class="hpc-name"><i></i>小店今日身价</span><span class="hpc-badge">虚构示例</span></div>
+            <div class="hpc-value"><strong>¥10.00</strong><span class="hpc-change">▲ 4.0%</span></div>
+            <svg viewBox="0 0 168 36" class="hpc-spark" aria-hidden="true"><path d="M2 29C16 28 22 20 36 22S55 30 68 21 86 8 100 14 120 22 132 11 150 6 166 4" fill="none" stroke="#BC4F2F" stroke-width="2.5" stroke-linecap="round"/><circle cx="166" cy="4" r="3.5" fill="#BC4F2F"/></svg>
+            <div class="hpc-foot">生意 × 人心，都会让它上下跳</div>
+          </div>
+
+          <div class="hero-note" aria-hidden="true"><span class="note-tape"></span>先别急着看 K 线，<br>先认识这家小店。</div>
+        </div>
+      </div>
+      <a href="#basics" class="scroll-cue" aria-label="向下滚动，开始第一课"><i aria-hidden="true"></i>往下逛逛</a>
+    </section>
+
+    <!-- ============ 01 股权 ============ -->
+    <section class="section basics" id="basics" aria-labelledby="basicsTitle">
+      <div class="wrap basics-grid">
+        <div class="basics-copy reveal">
+          <div class="kicker">01 · 先弄懂你在买什么</div>
+          <h2 id="basicsTitle">买股票，<br>就是买下一小块生意。</h2>
+          <p class="lead">假设街角那家「栗子面包店」被分成了 100 份。你买下 1 份，就成了它的一个小小股东；买下 10 份，这家店每赚 100 块，按比例就有 10 块归你。现实里的公司更大，股份分成了几亿甚至更多份，道理却一样。</p>
+
+          <div class="return-sources">
+            <article class="source-card">
+              <div class="source-icon"><svg class="icon" aria-hidden="true"><use href="#i-coin"></use></svg></div>
+              <div>
+                <h3>公司赚钱了，分你一杯羹 <span class="tag">分红</span></h3>
+                <p>小店赚了钱，拿出一部分分给股东。但公司赚不赚钱、愿不愿意分、分多少，都没有“保证”二字。</p>
+              </div>
+            </article>
+            <article class="source-card">
+              <div class="source-icon"><svg class="icon" aria-hidden="true"><use href="#i-trend"></use></svg></div>
+              <div>
+                <h3>小店更值钱了，股份也跟着贵 <span class="tag">股价差</span></h3>
+                <p>有人愿意出更高的价买你的股份，你卖出时，才真正落袋。反过来，卖得比买时低，就是亏损。</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="key-note">
+            <svg class="icon" aria-hidden="true"><use href="#i-quote"></use></svg>
+            <p>股票不是屏幕上跳动的数字，它背后是一家真实经营的公司。</p>
+          </div>
+        </div>
+
+        <div class="cert-wrap reveal">
+          <div class="cert-card" id="ownershipCard">
+            <div class="cert-top">
+              <div>
+                <span class="cert-overline">SHARE CERTIFICATE · 课堂示例</span>
+                <h3>栗子面包店 <span>股东证</span></h3>
+              </div>
+              <span class="cert-no">NO. 001</span>
+            </div>
+
+            <div class="cert-rule" aria-hidden="true"><span></span><svg class="icon"><use href="#i-chestnut"></use></svg><span></span></div>
+
+            <div class="cert-owner">
+              <div>
+                <p class="cert-label">你拥有这家店的</p>
+                <div class="own-number" aria-hidden="true"><span id="ownPercent">10</span><span class="own-unit">%</span></div>
+                <p class="own-caption" id="ownCaption">也就是 <strong>10</strong> / 100 份股份</p>
+              </div>
+              <div class="cert-seal" aria-hidden="true">
+                <svg class="icon"><use href="#i-chestnut"></use></svg>
+                <b>小小股东</b>
+                <small>栗子面包店</small>
+              </div>
+            </div>
+
+            <div class="bun-panel">
+              <div class="bun-head"><span>100 份小店，每一格是一份</span><span>1 格 = 1%</span></div>
+              <div class="bun-grid" id="bunGrid" aria-hidden="true"></div>
+              <div class="bun-legend"><span><i class="bun-dot is-held"></i>你持有的</span><span><i class="bun-dot"></i>别人的</span><span class="bun-hint">点格子，也能选</span></div>
+            </div>
+
+            <div class="share-controls">
+              <div class="control-head">
+                <label for="shareRange">我想持有</label>
+                <span class="range-value"><output id="shareOutput" for="shareRange">10 份</output></span>
+              </div>
+              <div class="range-row">
+                <button type="button" class="round-btn" id="minusShare" aria-label="减少一份">−</button>
+                <input type="range" id="shareRange" min="1" max="100" step="1" value="10">
+                <button type="button" class="round-btn" id="plusShare" aria-label="增加一份">+</button>
+              </div>
+              <div class="quick-picks" role="group" aria-label="快速选择持有份数">
+                <button type="button" data-shares="1">1 份</button>
+                <button type="button" data-shares="10" class="is-active">10 份</button>
+                <button type="button" data-shares="25">25 份</button>
+                <button type="button" data-shares="50">50 份</button>
+                <button type="button" data-shares="100">100 份</button>
+              </div>
+            </div>
+
+            <div class="earning-box">
+              <div class="earning-icon"><svg class="icon" aria-hidden="true"><use href="#i-coin"></use></svg></div>
+              <div>
+                <p class="earning-title">假如小店今年净赚 <strong>¥10,000</strong></p>
+                <p class="earning-line">按持股比例，属于你的那份是 <strong id="earningShare">¥1,000</strong></p>
+                <p class="earning-note" id="earningNote">这只是按比例算出的“账面归属”，公司不一定把利润全部分掉。</p>
+              </div>
+            </div>
+            <div class="cert-foot">本证书为课堂虚构示例，不代表真实证券。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 定价 ============ -->
+    <section class="section night-section" id="pricing" aria-labelledby="pricingTitle">
+      <div class="wrap wide">
+        <div class="night-panel reveal">
+          <div class="night-head">
+            <div class="kicker kicker-light">02 · 股价从哪里来</div>
+            <h2 id="pricingTitle">股价，不是老板<br>拍脑袋定的。</h2>
+            <p class="night-lead">它更像一场不停歇的拍卖会：买方愿意出多少，卖方愿意收多少，撮合成功，<strong>最新成交价</strong>就诞生了。来，亲手撮合一次。</p>
+          </div>
+
+          <div class="auction-card" id="auctionCard">
+            <div class="auction-head">
+              <div class="auction-name">
+                <span class="auction-logo"><svg class="icon" aria-hidden="true"><use href="#i-shop"></use></svg></span>
+                <div>
+                  <strong>栗子面包店的撮合现场</strong>
+                  <small><i class="live-dot"></i>3 位买家 × 3 位卖家 · 简化演示</small>
+                </div>
+              </div>
+              <div class="auction-price-box">
+                <div class="ap-label">最新成交价 <span id="auctionMood">待撮合</span></div>
+                <div class="ap-row">
+                  <div class="ap-price" id="apPrice"><span>¥</span><strong id="auctionPrice">10.00</strong></div>
+                  <span class="ap-change is-idle" id="auctionChange">点一下，撮合看看</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="scenario-bar" role="group" aria-label="选择一种市场情景">
+              <button type="button" class="scenario-tab is-active" data-scenario="normal" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>平常的一天</button>
+              <button type="button" class="scenario-tab" data-scenario="hot" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>新品火了</button>
+              <button type="button" class="scenario-tab" data-scenario="rent" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg>房东要涨租</button>
+            </div>
+            <p class="scenario-context" id="scenarioContext">一个普普通通的早晨，街坊们按老样子来买面包。买卖双方都在试探，谁也不着急。</p>
+
+            <div class="orderbook">
+              <div class="order-side">
+                <div class="order-title">
+                  <span class="side-pill buy">买方</span>
+                  <div><strong>想买的人</strong><small>谁出的价高，谁排在前面</small></div>
+                </div>
+                <div class="order-list orders-buy" id="buyOrders"></div>
+              </div>
+
+              <div class="match-mid">
+                <div class="match-arrows" aria-hidden="true"><i>→</i><i>←</i></div>
+                <button type="button" class="match-btn" id="matchBtn">撮合一下</button>
+                <small>最高买价 ≥ 最低卖价<br>就能成交</small>
+              </div>
+
+              <div class="order-side">
+                <div class="order-title">
+                  <span class="side-pill sell">卖方</span>
+                  <div><strong>想卖的人</strong><small>谁要的价低，谁排在前面</small></div>
+                </div>
+                <div class="order-list orders-sell" id="sellOrders"></div>
+              </div>
+            </div>
+
+            <div class="match-result" id="matchResult" aria-live="polite" hidden></div>
+            <p class="auction-foot">简化约定：最高买价不低于最低卖价时，按最低卖价成交。真实市场的报价、撮合和规则要复杂得多，这里只帮你看懂“价格是怎么被谈出来的”。</p>
+          </div>
+
+          <div class="forces-grid">
+            <article class="force-card">
+              <span class="force-icon"><svg class="icon" aria-hidden="true"><use href="#i-shop"></use></svg></span>
+              <h3>公司赚不赚钱</h3>
+              <p>生意好不好、利润和现金流稳不稳、行业有没有前景……长期看，这是最实在的分量。</p>
+              <span class="force-tag">长期 · 像一台称重机</span>
+            </article>
+            <article class="force-card">
+              <span class="force-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></span>
+              <h3>大家相信它会怎样</h3>
+              <p>预期、情绪、消息和热点。短期常常是这些“想法”在推着价格跑，有时跑得比事实还快。</p>
+              <span class="force-tag">短期 · 像一台投票机</span>
+            </article>
+            <article class="force-card">
+              <span class="force-icon"><svg class="icon" aria-hidden="true"><use href="#i-waves"></use></svg></span>
+              <h3>市场里的钱多不多</h3>
+              <p>利率、资金面和风险偏好也会影响价格：钱更愿意冒险时，资产往往更容易被推高。</p>
+              <span class="force-tag">水位 · 托着所有船</span>
+            </article>
+          </div>
+
+          <div class="night-bottom">
+            <blockquote class="night-quote">
+              “短期来看，市场是一台投票机；长期来看，它是一台称重机。”
+              <cite>—— 本杰明·格雷厄姆（常被引用的一句话）</cite>
+            </blockquote>
+            <div class="value-note">
+              <strong>价格 ≠ 价值</strong>
+              <p>贵的不一定马上跌，便宜的不一定马上涨。好公司买贵了也可能亏钱；价格也可能很久都不回到你心里的那个“合理价”。所以，别把“大家都在买”当成唯一的理由。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 模拟盘 ============ -->
+    <section class="section lab-section" id="lab" aria-labelledby="labTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">03 · 上手试一试</div>
+          <h2 id="labTitle">拿 ¥2,000，<br>陪小店走过 <span class="nowrap">10 个交易日。</span></h2>
+          <p class="section-lead">每天，你可以买入、卖出，或者什么都不做。点下“过完这一天”，当天的收盘价和消息才会揭晓。别急着赚钱，先看看面对涨跌，你的手会不会痒。</p>
+        </div>
+
+        <div class="sim-card reveal" id="simCard">
+          <div class="sim-head">
+            <div class="sim-title">
+              <span class="sim-logo"><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg></span>
+              <div>
+                <h3>小店模拟盘</h3>
+                <p>陪栗子面包店走过 10 个交易日</p>
+              </div>
+            </div>
+            <div class="sim-meta">
+              <span class="meta-pill">起始 ¥2,000</span>
+              <span class="meta-pill">不计费用</span>
+              <span class="day-counter">第 <strong id="simDay">1</strong> / 10 个交易日</span>
+            </div>
+          </div>
+
+          <div class="sim-grid">
+            <aside class="ledger" aria-label="我的模拟账户">
+              <div class="ledger-head">
+                <span class="ledger-label"><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg>我的小账本</span>
+                <span class="virtual-tag">虚拟资金</span>
+              </div>
+
+              <div class="total-wrap">
+                <span>总资产</span>
+                <div class="total-assets"><small>¥</small><strong id="totalAssets">2,000.00</strong></div>
+                <span class="return-chip is-flat" id="totalReturn" aria-live="polite">累计 ¥0.00（0.00%）</span>
+              </div>
+
+              <div class="ledger-stats">
+                <div><span>可用现金</span><strong>¥<span id="cashValue">2,000.00</span></strong></div>
+                <div><span>持仓市值</span><strong>¥<span id="holdingValue">0.00</span></strong></div>
+              </div>
+
+              <div class="holding-box">
+                <div class="holding-row"><span>持有栗子面包店</span><strong><span id="holdingShares">0</span> 股</strong></div>
+                <div class="holding-row muted"><span>持仓均价</span><span id="holdingAvg">—</span></div>
+                <div class="holding-row muted"><span>浮动盈亏</span><span id="holdingPnl">—</span></div>
+              </div>
+
+              <div class="trade-actions">
+                <button type="button" class="trade-btn buy" id="buyBtn">
+                  <span class="trade-main">买入 1 手</span>
+                  <small id="buySub">100 股 · ¥1,000.00</small>
+                </button>
+                <button type="button" class="trade-btn sell" id="sellBtn" disabled>
+                  <span class="trade-main">卖出 1 手</span>
+                  <small id="sellSub">可卖 0 股</small>
+                </button>
+              </div>
+              <p class="trade-hint" id="tradeHint" aria-live="polite">每次买卖 1 手（100 股）；今天买的，下一个交易日才能卖。</p>
+
+              <button type="button" class="next-day-btn" id="nextDayBtn">
+                <span id="nextDayLabel">过完这一天</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </button>
+
+              <div class="log-wrap">
+                <div class="log-head"><span>操作小记</span><span id="logCount">0 笔</span></div>
+                <ul class="trade-log" id="tradeLog">
+                  <li class="log-empty">还没有交易。观望，也是一种决定。</li>
+                </ul>
+              </div>
+            </aside>
+
+            <div class="market">
+              <div class="stock-head">
+                <div class="stock-id">
+                  <span class="stock-avatar"><svg class="icon" aria-hidden="true"><use href="#i-chestnut"></use></svg></span>
+                  <div>
+                    <div class="stock-name">栗子面包店 <span>课堂示例</span></div>
+                    <div class="stock-code">小店股份 · 虚拟标的 · 不计分红</div>
+                  </div>
+                </div>
+                <div class="stock-quote">
+                  <div class="stock-price"><small>¥</small><strong id="simPrice">10.00</strong></div>
+                  <span class="change-chip is-flat" id="simChange">起始价</span>
+                </div>
+              </div>
+
+              <div class="chart-wrap" id="chartWrap">
+                <div class="chart-caption"><span>股价走势</span><span>开始 → 第 10 天</span></div>
+                <svg id="priceChart" class="price-chart" role="img" aria-label="模拟股价走势图"></svg>
+              </div>
+
+              <div class="news-card is-neutral" id="newsCard" aria-live="polite">
+                <div class="news-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></div>
+                <div class="news-body">
+                  <div class="news-meta">今天还没收盘</div>
+                  <div class="news-title">先做决定，时间会告诉你结果。</div>
+                  <div class="news-text">无论买入、卖出还是观望，点下“过完这一天”，就会揭晓当天的收盘价和新消息。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-result" id="simResult" hidden>
+            <div class="result-top">
+              <div>
+                <div class="result-kicker">十日小结</div>
+                <h3 class="result-title" id="resultTitle" tabindex="-1">十个交易日结束了。</h3>
+                <p class="result-sub">先别急着看赚了多少，回头看看你是怎么做的。</p>
+              </div>
+              <div class="result-stamp" aria-hidden="true"><span>十日</span>小结</div>
+            </div>
+            <div class="result-stats">
+              <div class="rs-card"><small>你的总资产</small><strong id="resTotal">¥2,000.00</strong><span id="resTotalSub">起始 ¥2,000.00</span></div>
+              <div class="rs-card"><small>你的累计收益</small><strong id="resReturn">¥0.00</strong><span id="resReturnPct">0.00%</span></div>
+              <div class="rs-card"><small>「第一天买入并一直拿着」</small><strong id="resBenchmark">¥2,000.00</strong><span id="resBenchmarkPct">0.00%</span></div>
+              <div class="rs-card"><small>这十天你买卖了</small><strong id="resTrades">0 次</strong><span id="resTradesSub">买入 0 次 · 卖出 0 次</span></div>
+            </div>
+            <ul class="result-insights" id="resInsights"></ul>
+            <div class="result-actions">
+              <button type="button" class="btn btn-dark" id="resetSim"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>再走一遍</button>
+              <p>模拟盘里没有手续费、税费、滑点和分红，现实交易会更复杂。这里没有“标准答案”，只有一次看清自己决策习惯的机会。</p>
+            </div>
+          </div>
+
+          <div class="sim-disclaimer">
+            <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+            <span>这是虚构公司的模拟游戏：每次交易 1 手 = 100 股，今天买入的股票要下一个交易日才能卖出（T+1）。不计佣金、税费、分红和滑点，也不能代表真实市场里的你。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 避坑清单 ============ -->
+    <section class="section safety-section" id="safety" aria-labelledby="safetyTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">04 · 出发前的口袋清单</div>
+          <h2 id="safetyTitle">真金白银入场前，<br>先把安全带系好。</h2>
+          <p class="section-lead">炒股不是“点一下就能赚钱”的游戏。它更像开车：油门谁都会踩，真正让人平安到家的，是刹车和安全带。</p>
+        </div>
+
+        <div class="safety-grid">
+          <div class="calm-card reveal">
+            <div class="calm-head">
+              <span class="calm-tag">下单前 · 停三秒</span>
+              <h3>先过这四关，再点“买入”</h3>
+              <p>逐条点一点，诚实回答自己。</p>
+            </div>
+            <div class="checklist" id="checklist">
+              <button type="button" class="check-item" role="checkbox" aria-checked="false">
+                <span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                <span><strong>这笔钱，未来三年都用不到。</strong><small>应急金、房租、学费、近期要还的钱，都先留在安全的地方。</small></span>
+              </button>
+              <button type="button" class="check-item" role="checkbox" aria-checked="false">
+                <span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                <span><strong>我说得清这家公司靠什么赚钱。</strong><small>如果只能说“别人都在买”或“听说要涨”，那还不太够。</small></span>
+              </button>
+              <button type="button" class="check-item" role="checkbox" aria-checked="false">
+                <span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                <span><strong>就算账面跌了 20%，我也不会慌着卖。</strong><small>先诚实地想：那笔钱变少时，我还能不能正常吃饭、睡觉？</small></span>
+              </button>
+              <button type="button" class="check-item" role="checkbox" aria-checked="false">
+                <span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                <span><strong>我想买，是因为看好它，不是怕错过。</strong><small>“再不买就来不及了”多半是情绪，不是买入理由。</small></span>
+              </button>
+            </div>
+            <div class="calm-status" id="calmStatus" aria-live="polite">
+              <div class="calm-progress">
+                <span id="calmCount">0 / 4 已确认</span>
+                <div class="calm-bar" aria-hidden="true"><i id="calmBarFill"></i></div>
+              </div>
+              <p id="calmMessage">慢慢来，先别急着点买入。</p>
+            </div>
+          </div>
+
+          <div class="safety-cards">
+            <article class="safety-card reveal">
+              <div class="safety-icon"><svg class="icon" aria-hidden="true"><use href="#i-umbrella"></use></svg></div>
+              <span class="mini-tag">先护住生活</span>
+              <h3>只用闲钱</h3>
+              <p>先留好应急金。未来几年要用的钱，别放进会大幅波动的市场；更不要借钱、刷信用卡去炒股。</p>
+            </article>
+            <article class="safety-card reveal">
+              <div class="safety-icon"><svg class="icon" aria-hidden="true"><use href="#i-basket"></use></svg></div>
+              <span class="mini-tag">别把鸡蛋放一个篮子</span>
+              <h3>不押上全部</h3>
+              <p>分散到不同公司、行业甚至资产类别，能降低“一棵树倒了，整片林子都黑了”的冲击，但不能消灭亏损。</p>
+            </article>
+            <article class="safety-card reveal">
+              <div class="safety-icon"><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg></div>
+              <span class="mini-tag">危险会一起放大</span>
+              <h3>杠杆是放大镜</h3>
+              <p>借钱、融资、配资会同时放大赚钱和亏钱。遇到连续下跌，可能被强制平仓，甚至倒欠一笔钱。新手先远离。</p>
+            </article>
+            <article class="safety-card reveal">
+              <div class="safety-icon"><svg class="icon" aria-hidden="true"><use href="#i-seed"></use></svg></div>
+              <span class="mini-tag">别把运气当本事</span>
+              <h3>慢一点，别上头</h3>
+              <p>牛市里人人都像股神。把“市场赏的”和“自己做对的”分开看；频繁买卖还会被手续费和买卖价差一点点磨掉收益。</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="scam-note reveal">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+          <p><strong>还有一句大实话：</strong>只要有人说“保本高收益”“内部消息稳赚”，先离远一点。真那么稳，通常轮不到在群里喊你。</p>
+        </div>
+
+        <div class="rules-block reveal">
+          <div class="rules-head">
+            <span class="rules-kicker">A 股小常识</span>
+            <h3>如果你在中国 A 股市场，还会遇到这些“游戏规则”。</h3>
+          </div>
+          <div class="rules-grid">
+            <div class="rule">
+              <span class="rule-badge"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+              <div><strong>交易时间</strong><p>周一至周五（法定节假日休市）<br>9:30–11:30、13:00–15:00</p></div>
+            </div>
+            <div class="rule">
+              <span class="rule-badge">100</span>
+              <div><strong>“手”是什么</strong><p>买入常见的最小单位是 1 手 = 100 股，部分板块另有规定。</p></div>
+            </div>
+            <div class="rule">
+              <span class="rule-badge">T+1</span>
+              <div><strong>今天买，明天才能卖</strong><p>当天买入的股票，下一个交易日才能卖出；卖出回笼的钱当天可继续买股票，次日通常才能转出。</p></div>
+            </div>
+            <div class="rule">
+              <span class="rule-badge">±</span>
+              <div><strong>涨跌幅限制</strong><p>不同板块限制不同（常见 ±10%、±20%、±30%），不是所有股票都一个样。</p></div>
+            </div>
+          </div>
+          <p class="rules-foot">规则可能更新，具体以监管规定和交易所最新公告为准；这里只帮你建立第一印象。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CLOSING ============ -->
+    <section class="closing" aria-labelledby="closingTitle">
+      <div class="wrap">
+        <div class="closing-card reveal">
+          <div class="closing-copy">
+            <div class="kicker kicker-dark">把这一页收进口袋</div>
+            <h2 id="closingTitle">先弄懂，<br>再决定要不要上场。</h2>
+            <p>股票是生意的一部分，价格是人心和生意的合谋，而风险，是你为可能赚到的钱付的入场券。慢慢变懂，比急着赚钱重要。</p>
+            <div class="closing-actions">
+              <a class="btn btn-primary" href="#lab">再去模拟盘练练手 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              <a class="text-link" href="#top">回到开头 ↑</a>
+            </div>
+          </div>
+          <div class="closing-seal" aria-hidden="true">
+            <svg class="icon"><use href="#i-sprout"></use></svg>
+            <strong>先弄懂<br>再上场</strong>
+            <small>慢慢懂 · 股票小课</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="footer-brand" href="#top" aria-label="慢慢懂 · 回到开头">
+          <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-sprout"></use></svg></span>
+          <div><strong>慢慢懂 · 把复杂的钱，讲得明白一点。</strong><p>一堂不催你下单的股票入门课</p></div>
+        </a>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="#basics">认识股票</a>
+          <a href="#pricing">股价从哪来</a>
+          <a href="#lab">十日模拟盘</a>
+          <a href="#safety">避坑清单</a>
+        </nav>
+      </div>
+      <p class="disclaimer">本页面是投资知识科普与模拟体验，不构成任何投资建议或收益承诺。页面中的「栗子面包店」及所有价格、消息均为虚构，仅用于说明概念。股票投资有风险，价格可能下跌，甚至造成本金亏损；请结合自身风险承受能力独立判断，必要时咨询持牌专业人士。</p>
+      <p class="footer-small">慢慢来，比较快。<span>·</span>本页可离线使用，所有互动只发生在你的浏览器里。</p>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     小工具
+     ========================================================= */
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const scrollMode = () => (reduceMotion ? 'auto' : 'smooth');
+  const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+  const fmtMoney = (n, digits = 2) => Number(n).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const fmtSignedMoney = (n) => {
+    if (Math.abs(n) < 0.005) return '¥0.00';
+    return (n > 0 ? '+¥' : '−¥') + fmtMoney(Math.abs(n), 2);
+  };
+  const fmtPct = (n) => {
+    if (Math.abs(n) < 0.005) return '0.00%';
+    return (n > 0 ? '+' : '−') + Math.abs(n).toFixed(2) + '%';
+  };
+  const signClass = (n, deadband = 0.005) => (n > deadband ? 'is-up' : n < -deadband ? 'is-down' : '');
+  const bumpOnce = (el, cls) => {
+    if (!el || reduceMotion) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  };
+  const softPulse = (el) => {
+    if (!el || reduceMotion || typeof el.animate !== 'function') return;
+    el.animate(
+      [{ transform: 'scale(1)' }, { transform: 'scale(1.07)' }, { transform: 'scale(1)' }],
+      { duration: 240, easing: 'ease-out' }
+    );
+  };
+
+  /* =========================================================
+     页头：阅读进度、吸顶状态、导航高亮
+     ========================================================= */
+  const header = $('#siteHeader');
+  const readProgress = $('#readProgress');
+  const navLinks = $$('.nav-links a');
+  const sectionIds = ['basics', 'pricing', 'lab', 'safety'];
+  const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+  let scrollTicking = false;
+
+  function onScroll() {
+    const y = window.scrollY || window.pageYOffset || 0;
+    const doc = document.documentElement;
+    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    if (readProgress) readProgress.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)).toFixed(4) + ')';
+    header.classList.toggle('is-scrolled', y > 14);
+
+    const threshold = Math.min(window.innerHeight * 0.38, 320);
+    let current = '';
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= threshold) current = section.id;
+    });
+    if (y + window.innerHeight >= doc.scrollHeight - 6) current = 'safety';
+    navLinks.forEach((link) => {
+      const active = link.getAttribute('href') === '#' + current;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(() => {
+      onScroll();
+      scrollTicking = false;
+    });
+  }, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* 随滚动轻轻浮现 */
+  const revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+    revealEls.forEach((el) => revealObserver.observe(el));
+    /* 兜底：如果观察器因为任何原因没触发，页面停留几秒后也让内容显形 */
+    window.setTimeout(() => {
+      revealEls.forEach((el) => el.classList.add('in-view'));
+    }, 5000);
+  } else {
+    revealEls.forEach((el) => el.classList.add('in-view'));
+  }
+
+  /* =========================================================
+     01 · 股权互动：点亮 100 份中的 N 份
+     ========================================================= */
+  const ownPercent = $('#ownPercent');
+  const ownCaption = $('#ownCaption');
+  const bunGrid = $('#bunGrid');
+  const shareRange = $('#shareRange');
+  const shareOutput = $('#shareOutput');
+  const minusShare = $('#minusShare');
+  const plusShare = $('#plusShare');
+  const earningShare = $('#earningShare');
+  const earningNote = $('#earningNote');
+  const earningBox = $('.earning-box');
+  const quickPicks = $$('.quick-picks button');
+  const bunCells = [];
+  let ownShares = 10;
+
+  bunGrid.removeAttribute('aria-hidden');
+  bunGrid.setAttribute('role', 'group');
+  bunGrid.setAttribute('aria-label', '100 份小店股份；点击任意一格可以快速选择持有份数');
+  for (let i = 0; i < 100; i += 1) {
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'bun';
+    cell.tabIndex = -1;
+    cell.dataset.index = String(i);
+    cell.setAttribute('aria-pressed', 'false');
+    cell.setAttribute('aria-label', '持有 ' + (i + 1) + ' 份，占 ' + (i + 1) + '%');
+    cell.title = (i + 1) + ' 份 · ' + (i + 1) + '%';
+    bunGrid.appendChild(cell);
+    bunCells.push(cell);
+  }
+  bunGrid.addEventListener('click', (event) => {
+    const cell = event.target.closest('.bun');
+    if (!cell) return;
+    const next = Number(cell.dataset.index) + 1;
+    const before = ownShares;
+    setOwnership(next, { silent: true });
+    if (next > before) {
+      const lastCell = bunCells[next - 1];
+      lastCell.classList.remove('is-pop');
+      void lastCell.offsetWidth;
+      lastCell.classList.add('is-pop');
+      softPulse(ownPercent);
+    }
+  });
+
+  function ownershipNote(n) {
+    if (n === 100) return '整家店都是你的：赚的每一块钱都归你，但亏损和经营压力也全由你扛。';
+    if (n === 1) return '哪怕只占 1%，你也是真实的股东；只是小份额很难影响店里的经营决策。';
+    if (n === 50) return '你正好持有一半。听上去很多，但重大决定往往需要过半甚至更高比例的同意。';
+    if (n > 50) return '你已持有超过一半，但利润怎么分、店往哪走，仍要按公司章程和治理规则来。';
+    if (n >= 25) return '你已经是店里很有分量的股东了，但小股东的意见，依然不一定能左右经营决策。';
+    return '这只是按比例算出的“账面归属”，公司不一定把利润全部分掉。';
+  }
+
+  function setOwnership(n, options = {}) {
+    const value = Math.max(1, Math.min(100, Math.round(Number(n) || 1)));
+    ownShares = value;
+    ownPercent.textContent = String(value);
+    ownCaption.innerHTML = '也就是 <strong>' + value + '</strong> / 100 份股份';
+
+    bunCells.forEach((cell, index) => {
+      const held = index < value;
+      cell.classList.toggle('is-held', held);
+      cell.setAttribute('aria-pressed', held ? 'true' : 'false');
+    });
+
+    shareRange.value = String(value);
+    shareRange.style.setProperty('--fill', (((value - 1) / 99) * 100).toFixed(3) + '%');
+    shareOutput.textContent = value + ' 份';
+    quickPicks.forEach((btn) => {
+      const active = Number(btn.dataset.shares) === value;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    const earning = 10000 * (value / 100);
+    earningShare.textContent = '¥' + fmtMoney(earning, 0);
+    earningNote.textContent = ownershipNote(value);
+    earningBox.classList.toggle('is-full', value === 100);
+
+    if (!options.silent) softPulse(ownPercent);
+  }
+
+  shareRange.addEventListener('input', () => setOwnership(shareRange.value));
+  minusShare.addEventListener('click', () => {
+    if (ownShares > 1) setOwnership(ownShares - 1);
+  });
+  plusShare.addEventListener('click', () => {
+    if (ownShares < 100) setOwnership(ownShares + 1);
+  });
+  quickPicks.forEach((btn) => {
+    btn.addEventListener('click', () => setOwnership(btn.dataset.shares));
+  });
+  setOwnership(10, { silent: true });
+
+  /* =========================================================
+     02 · 定价互动：撮合小剧场
+     ========================================================= */
+  const auctionCard = $('#auctionCard');
+  const auctionPrice = $('#auctionPrice');
+  const auctionMood = $('#auctionMood');
+  const auctionChange = $('#auctionChange');
+  const scenarioContext = $('#scenarioContext');
+  const buyOrders = $('#buyOrders');
+  const sellOrders = $('#sellOrders');
+  const matchBtn = $('#matchBtn');
+  const matchResult = $('#matchResult');
+  const matchMid = matchBtn.closest('.match-mid');
+  const scenarioTabs = $$('.scenario-tab');
+
+  const AUCTION = {
+    normal: {
+      mood: '风平浪静',
+      price: 10.0,
+      direction: 'flat',
+      changePct: 0,
+      context: '一个普普通通的早晨，街坊们按老样子来买面包。买卖双方都在试探，谁也不着急。',
+      buyers: [
+        { name: '街坊王阿姨', price: 10.0 },
+        { name: '上班族小陈', price: 9.96 },
+        { name: '面包爱好者阿杰', price: 9.9 }
+      ],
+      sellers: [
+        { name: '老股东李叔', price: 10.0 },
+        { name: '隔壁茶铺老板', price: 10.05 },
+        { name: '早期投资人', price: 10.12 }
+      ],
+      resultHtml: '最高买价 <strong>¥10.00</strong> 遇上了最低卖价 <strong>¥10.00</strong>，双方一拍即合，最新成交价就是 <strong class="price-em">¥10.00</strong>。店里没什么变化，价格也没变——<strong>没涨没跌，不代表没有交易</strong>，只是大家心里的秤差不多。'
+    },
+    hot: {
+      mood: '买家更着急',
+      price: 10.95,
+      direction: 'up',
+      changePct: 9.5,
+      context: '新品「栗子卷」被美食博主推荐，店门口排起了队。买家怕买不到，愿意多出点钱；卖家也乐得收个更好的价。',
+      buyers: [
+        { name: '上班族小陈', price: 11.0 },
+        { name: '面包爱好者阿杰', price: 10.85 },
+        { name: '街坊王阿姨', price: 10.7 }
+      ],
+      sellers: [
+        { name: '老股东李叔', price: 10.95 },
+        { name: '隔壁茶铺老板', price: 11.1 },
+        { name: '早期投资人', price: 11.3 }
+      ],
+      resultHtml: '最高买价 <strong>¥11.00</strong> ≥ 最低卖价 <strong>¥10.95</strong>：有买家愿意出 11 元，也有卖家只喊 10.95 元，于是按最低卖价成交。小店还是那家小店，但“大家相信它以后更赚钱”了，最新成交价就从昨天的 <strong>¥10.00</strong> 涨到了 <strong class="price-em">¥10.95</strong>。'
+    },
+    rent: {
+      mood: '卖家更着急',
+      price: 9.35,
+      direction: 'down',
+      changePct: -6.5,
+      context: '房东通知要涨租，买家担心小店的利润被吃掉一块，出价都压低了；卖家里面有人急着用钱，愿意少要点、赶紧成交。',
+      buyers: [
+        { name: '上班族小陈', price: 9.42 },
+        { name: '面包爱好者阿杰', price: 9.3 },
+        { name: '街坊王阿姨', price: 9.2 }
+      ],
+      sellers: [
+        { name: '急用钱的李叔', price: 9.35 },
+        { name: '隔壁茶铺老板', price: 9.48 },
+        { name: '早期投资人', price: 9.6 }
+      ],
+      resultHtml: '最高买价 <strong>¥9.42</strong> ≥ 最低卖价 <strong>¥9.35</strong>：急着用钱的卖家愿意降到 9.35 元卖，买家也肯接，于是按最低卖价成交。涨租的消息让人们对小店的未来更谨慎，最新成交价就从昨天的 <strong>¥10.00</strong> 跌到了 <strong class="price-em">¥9.35</strong>。'
+    }
+  };
+  let currentAuction = 'normal';
+
+  function orderHtml(side, order, tag) {
+    return '<div class="order ' + side + '-order' + (tag ? ' is-top' : '') + '" role="listitem">' +
+      '<span class="order-name">' + order.name + (tag ? '<span class="order-tag">' + tag + '</span>' : '') + '</span>' +
+      '<span class="order-price">¥' + order.price.toFixed(2) + '</span>' +
+      '</div>';
+  }
+
+  function renderAuction(id) {
+    const scn = AUCTION[id] || AUCTION.normal;
+    currentAuction = AUCTION[id] ? id : 'normal';
+
+    scenarioTabs.forEach((tab) => {
+      const active = tab.dataset.scenario === currentAuction;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    scenarioContext.textContent = scn.context;
+    scenarioContext.classList.remove('is-swap');
+    void scenarioContext.offsetWidth;
+    scenarioContext.classList.add('is-swap');
+
+    auctionCard.classList.remove('is-up', 'is-down');
+    auctionPrice.textContent = '10.00';
+    auctionMood.textContent = '待撮合';
+    auctionChange.className = 'ap-change is-idle';
+    auctionChange.textContent = '点一下，撮合看看';
+
+    matchBtn.disabled = false;
+    matchBtn.classList.remove('is-done');
+    matchBtn.textContent = '撮合一下';
+    matchResult.hidden = true;
+    matchResult.className = 'match-result';
+    matchResult.innerHTML = '';
+
+    const buyers = scn.buyers.slice().sort((a, b) => b.price - a.price);
+    const sellers = scn.sellers.slice().sort((a, b) => a.price - b.price);
+    buyOrders.setAttribute('role', 'list');
+    sellOrders.setAttribute('role', 'list');
+    buyOrders.innerHTML = buyers.map((o, i) => orderHtml('buy', o, i === 0 ? '最高买价' : '')).join('');
+    sellOrders.innerHTML = sellers.map((o, i) => orderHtml('sell', o, i === 0 ? '最低卖价' : '')).join('');
+
+    const canMatch = buyers[0].price >= sellers[0].price;
+    matchMid.classList.toggle('is-ready', canMatch);
+  }
+
+  function matchAuction() {
+    const scn = AUCTION[currentAuction];
+    const buyers = scn.buyers.slice().sort((a, b) => b.price - a.price);
+    const sellers = scn.sellers.slice().sort((a, b) => a.price - b.price);
+    const highestBuy = buyers[0];
+    const lowestSell = sellers[0];
+
+    if (highestBuy.price < lowestSell.price) {
+      matchResult.className = 'match-result is-flat';
+      matchResult.innerHTML = '<span class="mr-mark" aria-hidden="true">…</span><span>最高买价只有 <strong>¥' + highestBuy.price.toFixed(2) + '</strong>，最低卖价却要 <strong>¥' + lowestSell.price.toFixed(2) + '</strong>。两边谈不拢，今天暂时撮合不成，最新成交价只能停在昨天的 <strong>¥10.00</strong>。</span>';
+      matchResult.hidden = false;
+      matchBtn.disabled = true;
+      matchBtn.classList.add('is-done');
+      matchBtn.textContent = '暂无成交';
+      matchMid.classList.remove('is-ready');
+      return;
+    }
+
+    const dirClass = scn.direction === 'up' ? 'is-up' : scn.direction === 'down' ? 'is-down' : '';
+    const matchedBuy = buyOrders.querySelector('.buy-order');
+    const matchedSell = sellOrders.querySelector('.sell-order');
+    [matchedBuy, matchedSell].forEach((el) => {
+      el.classList.remove('is-top');
+      el.classList.add('is-matched');
+      const tag = el.querySelector('.order-tag');
+      if (tag) tag.textContent = '成交';
+    });
+    $$('.order', auctionCard).forEach((el) => {
+      if (el !== matchedBuy && el !== matchedSell) el.classList.add('is-dim');
+    });
+
+    auctionPrice.textContent = scn.price.toFixed(2);
+    auctionMood.textContent = scn.mood;
+    auctionCard.classList.remove('is-up', 'is-down');
+    if (dirClass) auctionCard.classList.add(dirClass);
+    auctionChange.className = 'ap-change ' + (dirClass || 'is-flat');
+    if (scn.direction === 'up') auctionChange.textContent = '▲ +' + scn.changePct.toFixed(2) + '%';
+    else if (scn.direction === 'down') auctionChange.textContent = '▼ −' + Math.abs(scn.changePct).toFixed(2) + '%';
+    else auctionChange.textContent = '0.00%';
+
+    matchBtn.disabled = true;
+    matchBtn.classList.add('is-done');
+    matchBtn.innerHTML = '已成交 <span aria-hidden="true">✓</span>';
+    matchMid.classList.remove('is-ready');
+
+    matchResult.className = 'match-result ' + (dirClass || 'is-flat');
+    matchResult.innerHTML = '<span class="mr-mark" aria-hidden="true">✓</span><span>' + scn.resultHtml + '</span>';
+    matchResult.hidden = false;
+    softPulse(auctionPrice);
+  }
+
+  scenarioTabs.forEach((tab) => {
+    tab.addEventListener('click', () => renderAuction(tab.dataset.scenario));
+  });
+  matchBtn.addEventListener('click', matchAuction);
+  renderAuction('normal');
+
+  /* =========================================================
+     04 · 下单前清单
+     ========================================================= */
+  const checkItems = $$('.check-item');
+  const calmCount = $('#calmCount');
+  const calmMessage = $('#calmMessage');
+  const calmBarFill = $('#calmBarFill');
+  const calmStatus = $('#calmStatus');
+
+  function updateChecklist(options = {}) {
+    const checked = checkItems.filter((item) => item.getAttribute('aria-checked') === 'true').length;
+    const total = checkItems.length;
+
+    calmCount.textContent = checked + ' / ' + total + ' 已确认';
+    calmBarFill.style.width = ((checked / total) * 100).toFixed(1) + '%';
+    calmStatus.classList.toggle('is-done', checked === total);
+
+    if (checked === 0) {
+      calmMessage.textContent = '慢慢来，先别急着点买入。';
+    } else if (checked === 1) {
+      calmMessage.textContent = '很好，第一条已经想清楚了。还有三条，慢慢对照。';
+    } else if (checked === 2) {
+      calmMessage.textContent = '已经确认两条。别急着跳过，诚实回答自己。';
+    } else if (checked === total - 1) {
+      calmMessage.textContent = '只差最后一条了。想清楚，再决定要不要上场。';
+    } else {
+      calmMessage.textContent = '四关都过了，说明你准备好了。但请记住：再充分的准备，也不能消除亏损的可能。';
+    }
+
+    if (options.pulse) softPulse(calmCount);
+  }
+
+  checkItems.forEach((item) => {
+    item.addEventListener('click', () => {
+      const next = item.getAttribute('aria-checked') !== 'true';
+      item.setAttribute('aria-checked', next ? 'true' : 'false');
+      updateChecklist({ pulse: next });
+    });
+  });
+  updateChecklist();
+
+  /* =========================================================
+     03 · 十日模拟盘
+     ========================================================= */
+  const SIM_START_CASH = 2000;
+  const SIM_START_PRICE = 10;
+  const SIM_DAYS = [
+    {
+      price: 10.4,
+      icon: 'i-spark',
+      sentiment: 'up',
+      title: '新品栗子卷，一上午就卖光了',
+      text: '路过的人闻到香味，队伍排到了巷口。大家开始觉得：这家小店接下来可能更赚钱。'
+    },
+    {
+      price: 9.88,
+      icon: 'i-cloud',
+      sentiment: 'down',
+      title: '热度退了一点，门口不排队了',
+      text: '尝鲜的人少了，店里又回到平常的客流。股价跟着回落——当预期落空，价格有时跑得比生意还快。'
+    },
+    {
+      price: 9.63,
+      icon: 'i-home',
+      sentiment: 'down',
+      title: '房东要涨租，成本又高了一截',
+      text: '房东提出下个月起每月多收 800 元租金。利润可能被吃掉一块，买家们变得更谨慎了。'
+    },
+    {
+      price: 10.21,
+      icon: 'i-gift',
+      sentiment: 'up',
+      title: '附近公司团建，早餐订单来了',
+      text: '三家公司订了一个月的早餐。订单不算惊天动地，但让小店的收入多了一份稳定。'
+    },
+    {
+      price: 11.03,
+      icon: 'i-coin',
+      sentiment: 'up',
+      title: '小店的季度利润，比大家想的更好',
+      text: '不仅面包卖得好，成本也控制得不错。账本一公开，更多人相信这家店真的能赚钱。'
+    },
+    {
+      price: 10.59,
+      icon: 'i-heart',
+      sentiment: 'down',
+      title: '涨得太快，有人开始落袋为安',
+      text: '前期买入的人觉得赚够了，陆续卖出。店里生意没出问题，变的只是人心和买卖的力量。'
+    },
+    {
+      price: 9.95,
+      icon: 'i-wallet',
+      sentiment: 'down',
+      title: '老股东急着用钱，降价卖了一笔',
+      text: '一位老股东家里有事，宁愿少赚也要尽快换回现金。市场上突然多了一笔便宜的卖单，把价格压了下去。'
+    },
+    {
+      price: 10.45,
+      icon: 'i-gift',
+      sentiment: 'up',
+      title: '伴手礼订单，让平常日多了点甜',
+      text: '有人把栗子面包装成礼盒送人。新客尝过以后，又带着朋友回来了。生意正在一点点变稳。'
+    },
+    {
+      price: 11.18,
+      icon: 'i-shop',
+      sentiment: 'up',
+      title: '街坊们在传：小店可能要开分店了',
+      text: '消息还没被证实，但大家已经开始憧憬。请记住：这种时候，推动价格的很可能是预期，而不是眼前的事实。'
+    },
+    {
+      price: 11.52,
+      icon: 'i-sprout',
+      sentiment: 'up',
+      title: '分店真的开起来了，生意站稳了脚跟',
+      text: '新店开业，老店照常。曾经只是传闻的好消息，如今有了真实的生意撑着。这十天的故事，先讲到这里。'
+    }
+  ];
+  const SIM_TOTAL_DAYS = SIM_DAYS.length;
+
+  const simEls = {
+    day: $('#simDay'),
+    buyBtn: $('#buyBtn'),
+    sellBtn: $('#sellBtn'),
+    buySub: $('#buySub'),
+    sellSub: $('#sellSub'),
+    hint: $('#tradeHint'),
+    totalAssets: $('#totalAssets'),
+    totalReturn: $('#totalReturn'),
+    cash: $('#cashValue'),
+    holdingValue: $('#holdingValue'),
+    holdingShares: $('#holdingShares'),
+    holdingAvg: $('#holdingAvg'),
+    holdingPnl: $('#holdingPnl'),
+    nextDayBtn: $('#nextDayBtn'),
+    nextDayLabel: $('#nextDayLabel'),
+    logCount: $('#logCount'),
+    tradeLog: $('#tradeLog'),
+    price: $('#simPrice'),
+    change: $('#simChange'),
+    chartWrap: $('#chartWrap'),
+    chart: $('#priceChart'),
+    newsCard: $('#newsCard'),
+    newsUse: $('#newsCard .news-icon use'),
+    newsMeta: $('#newsCard .news-meta'),
+    newsTitle: $('#newsCard .news-title'),
+    newsText: $('#newsCard .news-text'),
+    result: $('#simResult'),
+    resultTitle: $('#resultTitle'),
+    resTotal: $('#resTotal'),
+    resTotalSub: $('#resTotalSub'),
+    resReturn: $('#resReturn'),
+    resReturnPct: $('#resReturnPct'),
+    resBenchmark: $('#resBenchmark'),
+    resBenchmarkPct: $('#resBenchmarkPct'),
+    resTrades: $('#resTrades'),
+    resTradesSub: $('#resTradesSub'),
+    resInsights: $('#resInsights'),
+    resetBtn: $('#resetSim'),
+    simCard: $('#simCard')
+  };
+  const newsCard = simEls.newsCard;
+  simEls.result.setAttribute('role', 'region');
+  simEls.result.setAttribute('aria-label', '十日模拟盘结果与复盘');
+
+  function createSimState() {
+    return {
+      day: 0,
+      price: SIM_START_PRICE,
+      prevClose: SIM_START_PRICE,
+      cash: SIM_START_CASH,
+      shares: 0,
+      locked: 0,
+      avgCost: 0,
+      buyCount: 0,
+      sellCount: 0,
+      log: [],
+      finished: false,
+      history: [SIM_START_PRICE]
+    };
+  }
+  let sim = createSimState();
+  let lastTotalShown = null;
+
+  function setHint(text, tone) {
+    simEls.hint.textContent = text;
+    simEls.hint.className = 'trade-hint' + (tone ? ' is-' + tone : '');
+  }
+
+  function defaultHint() {
+    const lotCost = round2(sim.price * 100);
+    const sellable = sim.shares - sim.locked;
+    if (sim.finished) return { text: '十个交易日已经结束。点「再走一遍」，换个做法重新试试。', tone: '' };
+    if (sim.shares > 0 && sellable === 0) {
+      if (sim.cash + 0.005 < lotCost) return { text: '现金不够再买 1 手了；今天的股票也要下一个交易日才能卖（T+1）。', tone: '' };
+      return { text: '今天买入的股票要下一个交易日才能卖出（T+1），明天再来看看。', tone: '' };
+    }
+    if (sim.cash + 0.005 < lotCost) {
+      if (sim.shares > 0) return { text: '现金暂时不够再买 1 手了；需要的话，可以卖出手里已解锁的股票。', tone: '' };
+      return { text: '现金不够买 1 手了，明天再看看吧。', tone: '' };
+    }
+    return { text: '每次买卖 1 手（100 股）；今天买的，下一个交易日才能卖。', tone: '' };
+  }
+
+  function showWaitingNews() {
+    newsCard.classList.remove('is-up', 'is-down', 'is-fresh');
+    newsCard.classList.add('is-neutral');
+    simEls.newsUse.setAttribute('href', '#i-clock');
+    simEls.newsMeta.textContent = '第 ' + (sim.day + 1) + ' 天 · 还差一次收盘';
+    if (sim.day === 0) {
+      simEls.newsTitle.textContent = '先做决定，时间会告诉你结果。';
+      simEls.newsText.textContent = '无论买入、卖出还是观望，点下“过完这一天”，就会揭晓当天的收盘价和新消息。';
+    } else {
+      simEls.newsTitle.textContent = '新的一天，先做决定。';
+      simEls.newsText.textContent = '你可以在现在的价格买入或卖出，也可以什么都不做。收盘后，会揭晓今天的价格变化和一条新消息。';
+    }
+  }
+
+  function showDayNews(data, dayNumber) {
+    newsCard.classList.remove('is-up', 'is-down', 'is-neutral', 'is-fresh');
+    newsCard.classList.add('is-' + data.sentiment);
+    void newsCard.offsetWidth;
+    newsCard.classList.add('is-fresh');
+    simEls.newsUse.setAttribute('href', '#' + data.icon);
+    simEls.newsMeta.textContent = '第 ' + dayNumber + ' 天 · 已收盘';
+    simEls.newsTitle.textContent = data.title;
+    simEls.newsText.textContent = data.text;
+  }
+
+  /* ---------- 折线图：按容器实际宽度绘制，文字不发虚 ---------- */
+  let lastChartWidth = 0;
+
+  function renderChart() {
+    const svgEl = simEls.chart;
+    const box = simEls.chartWrap;
+    if (!svgEl || !box) return;
+
+    const measured = Math.round(svgEl.getBoundingClientRect().width || box.clientWidth - 26);
+    const w = Math.max(220, measured || 620);
+    const h = w < 420 ? 208 : w < 600 ? 226 : 252;
+    svgEl.style.height = h + 'px';
+    svgEl.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    lastChartWidth = box.clientWidth;
+
+    const yMin = 9.2;
+    const yMax = 12.0;
+    const padL = w < 360 ? 34 : 42;
+    const padR = w < 360 ? 14 : 22;
+    const padT = 24;
+    const padB = 30;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const step = plotW / SIM_TOTAL_DAYS;
+    const xOf = (i) => padL + step * i;
+    const yOf = (p) => padT + ((yMax - p) / (yMax - yMin)) * plotH;
+    let svg = '';
+
+    svg += '<defs><linearGradient id="priceAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#BC4F2F" stop-opacity=".24"/>' +
+      '<stop offset="100%" stop-color="#BC4F2F" stop-opacity="0"/>' +
+      '</linearGradient></defs>';
+
+    /* 今日（待收盘）的淡色区域 */
+    if (!sim.finished) {
+      const cx = xOf(sim.day + 1);
+      const bw = Math.min(step * 0.62, 26);
+      svg += '<rect class="chart-today-band" x="' + (cx - bw / 2).toFixed(1) + '" y="' + padT + '" width="' + bw.toFixed(1) + '" height="' + plotH + '" rx="6"/>';
+    }
+
+    /* 横向网格与价格刻度 */
+    [9.5, 10.0, 10.5, 11.0, 11.5].forEach((tick) => {
+      const y = yOf(tick);
+      svg += '<line class="grid-line" x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + y.toFixed(1) + '"/>';
+      svg += '<text x="' + (padL - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end">' + tick.toFixed(1) + '</text>';
+    });
+
+    /* 横轴日期 */
+    const labelDays = w < 460 ? [0, 2, 4, 6, 8, 10] : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    labelDays.forEach((d) => {
+      const x = xOf(d);
+      svg += '<text x="' + x.toFixed(1) + '" y="' + (h - 9) + '" text-anchor="middle"' + (w < 460 ? ' style="font-size:10px"' : '') + '>' + (d === 0 ? '开始' : String(d)) + '</text>';
+    });
+
+    /* 持仓均价虚线 */
+    if (sim.shares > 0 && sim.avgCost > yMin && sim.avgCost < yMax) {
+      const avgY = yOf(sim.avgCost);
+      svg += '<line class="avg-cost-line" x1="' + padL + '" y1="' + avgY.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + avgY.toFixed(1) + '"/>';
+      const labelY = avgY - 6 < padT + 8 ? avgY + 13 : avgY - 6;
+      svg += '<text class="avg-cost-text" x="' + (w - padR) + '" y="' + labelY.toFixed(1) + '" text-anchor="end">持仓均价 ¥' + sim.avgCost.toFixed(2) + '</text>';
+    }
+
+    /* 已走出的价格曲线 */
+    const pts = sim.history.map((price, i) => ({ x: xOf(i), y: yOf(price), price }));
+    const last = pts[pts.length - 1];
+    if (pts.length >= 2) {
+      const linePath = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' ');
+      const bottomY = (padT + plotH).toFixed(1);
+      const areaPath = linePath + ' L' + last.x.toFixed(1) + ' ' + bottomY + ' L' + pts[0].x.toFixed(1) + ' ' + bottomY + ' Z';
+      svg += '<path class="price-area" d="' + areaPath + '"/>';
+      svg += '<path class="price-line" d="' + linePath + '"/>';
+      pts.slice(0, -1).forEach((p) => {
+        svg += '<circle class="price-dot" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3.2"/>';
+      });
+    }
+
+    /* 当前点、光晕和价格小签 */
+    svg += '<circle class="price-halo" cx="' + last.x.toFixed(1) + '" cy="' + last.y.toFixed(1) + '" r="10"/>';
+    svg += '<circle class="price-dot-current" cx="' + last.x.toFixed(1) + '" cy="' + last.y.toFixed(1) + '" r="5"/>';
+
+    const label = '¥' + sim.price.toFixed(2);
+    const bubbleW = 54;
+    const bubbleH = 21;
+    let bx = last.x + 10;
+    if (bx + bubbleW > w - 2) bx = last.x - 10 - bubbleW;
+    if (bx < 2) bx = 2;
+    let by = last.y - bubbleH - 10;
+    if (by < 2) by = last.y + 11;
+    svg += '<rect class="price-label-bg" x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bubbleW + '" height="' + bubbleH + '" rx="7"/>';
+    svg += '<text class="price-label-text" x="' + (bx + bubbleW / 2).toFixed(1) + '" y="' + (by + 14.6).toFixed(1) + '" text-anchor="middle">' + label + '</text>';
+
+    svgEl.innerHTML = svg;
+    const dayWord = sim.finished ? '已走完 ' + SIM_TOTAL_DAYS + ' 个交易日' : '第 ' + (sim.day + 1) + ' 天，待收盘';
+    svgEl.setAttribute('aria-label', '栗子面包店模拟股价走势折线图：' + dayWord + '，当前价格 ' + label + '，起始价格 ¥10.00。');
+  }
+
+  /* ---------- 账本与界面渲染 ---------- */
+  function tradeCount() {
+    return sim.buyCount + sim.sellCount;
+  }
+
+  function renderLog() {
+    if (sim.log.length === 0) {
+      simEls.tradeLog.innerHTML = '<li class="log-empty">还没有交易。观望，也是一种决定。</li>';
+    } else {
+      simEls.tradeLog.innerHTML = sim.log.map((entry) =>
+        '<li><span class="log-day">' + entry.day + '</span><span>' + entry.text + '</span></li>'
+      ).join('');
+      simEls.tradeLog.scrollTop = simEls.tradeLog.scrollHeight;
+    }
+    simEls.logCount.textContent = tradeCount() + ' 笔';
+  }
+
+  function renderSim() {
+    const price = sim.price;
+    const lotCost = round2(price * 100);
+    const sellable = sim.shares - sim.locked;
+    const holdingValue = round2(sim.shares * price);
+    const total = round2(sim.cash + holdingValue);
+    const profit = round2(total - SIM_START_CASH);
+    const profitPct = (profit / SIM_START_CASH) * 100;
+
+    simEls.day.textContent = String(Math.min(SIM_TOTAL_DAYS, sim.day + 1));
+
+    /* 总资产 */
+    simEls.totalAssets.textContent = fmtMoney(total, 2);
+    if (lastTotalShown !== null && Math.abs(lastTotalShown - total) > 0.004) bumpOnce(simEls.totalAssets, 'is-pulse');
+    lastTotalShown = total;
+    simEls.totalReturn.className = 'return-chip ' + (signClass(profit) || 'is-flat');
+    simEls.totalReturn.textContent = '累计 ' + fmtSignedMoney(profit) + '（' + fmtPct(profitPct) + '）';
+    simEls.cash.textContent = fmtMoney(sim.cash, 2);
+    simEls.holdingValue.textContent = fmtMoney(holdingValue, 2);
+    simEls.holdingShares.textContent = String(sim.shares);
+
+    if (sim.shares > 0) {
+      const pnl = round2((price - sim.avgCost) * sim.shares);
+      simEls.holdingAvg.textContent = '¥' + sim.avgCost.toFixed(2);
+      simEls.holdingPnl.textContent = fmtSignedMoney(pnl);
+      simEls.holdingPnl.className = signClass(pnl);
+    } else {
+      simEls.holdingAvg.textContent = '—';
+      simEls.holdingPnl.textContent = '—';
+      simEls.holdingPnl.className = '';
+    }
+
+    /* 买卖按钮 */
+    simEls.buyBtn.disabled = sim.finished || sim.cash + 0.005 < lotCost;
+    simEls.sellBtn.disabled = sim.finished || sellable < 100;
+    simEls.buySub.textContent = '100 股 · ¥' + fmtMoney(lotCost, 2);
+    simEls.sellSub.textContent = '可卖 ' + Math.max(0, sellable) + ' 股';
+
+    /* 收盘按钮 */
+    simEls.nextDayBtn.disabled = sim.finished;
+    if (sim.finished) simEls.nextDayLabel.textContent = '十日已走完';
+    else if (sim.day === SIM_TOTAL_DAYS - 1) simEls.nextDayLabel.textContent = '过完最后一天';
+    else simEls.nextDayLabel.textContent = '过完这一天';
+    simEls.nextDayBtn.classList.toggle('is-last', !sim.finished && sim.day === SIM_TOTAL_DAYS - 1);
+
+    /* 行情 */
+    simEls.price.textContent = price.toFixed(2);
+    if (sim.day === 0) {
+      simEls.price.className = '';
+      simEls.change.className = 'change-chip is-flat';
+      simEls.change.textContent = '起始价';
+    } else {
+      const diff = price - sim.prevClose;
+      const pct = (diff / sim.prevClose) * 100;
+      simEls.price.className = signClass(diff);
+      simEls.change.className = 'change-chip ' + (signClass(diff) || 'is-flat');
+      if (diff > 0.0001) simEls.change.textContent = '▲ +' + pct.toFixed(2) + '%';
+      else if (diff < -0.0001) simEls.change.textContent = '▼ −' + Math.abs(pct).toFixed(2) + '%';
+      else simEls.change.textContent = '0.00%';
+    }
+
+    const hint = defaultHint();
+    setHint(hint.text, hint.tone);
+
+    renderLog();
+    renderChart();
+  }
+
+  /* ---------- 交易 ---------- */
+  function buyOneLot() {
+    if (sim.finished) return;
+    const price = sim.price;
+    const cost = round2(price * 100);
+    if (sim.cash + 0.005 < cost) {
+      setHint('现金不够买 1 手了。', 'warn');
+      return;
+    }
+    const oldShares = sim.shares;
+    const oldBasis = sim.avgCost * oldShares;
+    sim.cash = round2(sim.cash - cost);
+    sim.shares += 100;
+    sim.locked += 100;
+    sim.avgCost = (oldBasis + cost) / sim.shares;
+    sim.buyCount += 1;
+    sim.log.push({
+      day: '第 ' + (sim.day + 1) + ' 天',
+      text: '买入 100 股 @ ¥' + price.toFixed(2) + '，花费 ¥' + fmtMoney(cost, 2)
+    });
+    renderSim();
+    setHint('已买入 100 股。今天买的股票，要下一个交易日才能卖。', 'ok');
+  }
+
+  function sellOneLot() {
+    if (sim.finished) return;
+    const sellable = sim.shares - sim.locked;
+    if (sellable < 100) {
+      setHint(sim.shares > 0 ? '今天的股票要下一个交易日才能卖（T+1）。' : '手里还没有股票可以卖。', 'warn');
+      return;
+    }
+    const price = sim.price;
+    const proceeds = round2(price * 100);
+    const thisPnl = round2((price - sim.avgCost) * 100);
+    sim.cash = round2(sim.cash + proceeds);
+    sim.shares -= 100;
+    if (sim.shares === 0) sim.avgCost = 0;
+    sim.sellCount += 1;
+    sim.log.push({
+      day: '第 ' + (sim.day + 1) + ' 天',
+      text: '卖出 100 股 @ ¥' + price.toFixed(2) + '，回笼 ¥' + fmtMoney(proceeds, 2) + '（本笔' + (thisPnl >= 0 ? '盈利' : '亏损') + ' ¥' + fmtMoney(Math.abs(thisPnl), 2) + '）'
+    });
+    renderSim();
+    setHint('已卖出 100 股，回笼 ¥' + fmtMoney(proceeds, 2) + '。落袋为安，也是一种决定。', 'ok');
+  }
+
+  function advanceDay() {
+    if (sim.finished) return;
+    const data = SIM_DAYS[sim.day];
+    if (!data) return;
+    sim.prevClose = sim.price;
+    sim.price = data.price;
+    sim.day += 1;
+    sim.locked = 0;
+    sim.history.push(data.price);
+    sim.finished = sim.day >= SIM_TOTAL_DAYS;
+    renderSim();
+    showDayNews(data, sim.day);
+    if (sim.finished) showResult();
+  }
+
+  /* ---------- 十日小结 ---------- */
+  function showResult() {
+    const price = sim.price;
+    const total = round2(sim.cash + sim.shares * price);
+    const profit = round2(total - SIM_START_CASH);
+    const profitPct = (profit / SIM_START_CASH) * 100;
+    const benchmark = round2((SIM_START_CASH / SIM_START_PRICE) * price);
+    const benchProfit = round2(benchmark - SIM_START_CASH);
+    const benchPct = (benchProfit / SIM_START_CASH) * 100;
+    const count = tradeCount();
+
+    simEls.resTotal.textContent = '¥' + fmtMoney(total, 2);
+    simEls.resTotalSub.textContent = '起始 ¥2,000.00 · 现金 ¥' + fmtMoney(sim.cash, 2);
+    simEls.resReturn.textContent = fmtSignedMoney(profit);
+    simEls.resReturnPct.textContent = fmtPct(profitPct);
+    simEls.resBenchmark.textContent = '¥' + fmtMoney(benchmark, 2);
+    simEls.resBenchmarkPct.textContent = fmtPct(benchPct);
+    simEls.resTrades.textContent = count + ' 次';
+    simEls.resTradesSub.textContent = '买入 ' + sim.buyCount + ' 次 · 卖出 ' + sim.sellCount + ' 次';
+
+    simEls.resTotal.closest('.rs-card').className = 'rs-card ' + signClass(profit);
+    simEls.resReturn.closest('.rs-card').className = 'rs-card ' + signClass(profit);
+    simEls.resBenchmark.closest('.rs-card').className = 'rs-card ' + signClass(benchProfit);
+
+    const insights = [];
+    const userPctText = fmtPct(profitPct);
+    const benchPctText = fmtPct(benchPct);
+
+    if (count === 0) {
+      insights.push('这十天你一笔也没动，全程拿着现金。最终收益是 <strong>' + userPctText + '</strong>，而「第一天买入并一直拿着」是 <strong>' + benchPctText + '</strong>。观望让你躲开了波动，也可能错过上涨。');
+    } else if (profitPct > benchPct + 0.25) {
+      insights.push('你的收益是 <strong>' + userPctText + '</strong>，跑赢了「第一天买入并一直拿着」的 <strong>' + benchPctText + '</strong>。可能是买在了更低点、卖在了更高点，也可能只是这十天刚好合上了节奏。先别急着把它当成“炒股天赋”，分清策略和运气，比赚一次更重要。');
+    } else if (profitPct < benchPct - 0.25) {
+      insights.push('你的收益是 <strong>' + userPctText + '</strong>，落后于「第一天买入并一直拿着」的 <strong>' + benchPctText + '</strong>。可能是追高、卖早了，或者被波动牵着来回操作。先别责备自己，回头看看：当时为什么那样决定？');
+    } else {
+      insights.push('你的收益是 <strong>' + userPctText + '</strong>，和「第一天买入并一直拿着」的 <strong>' + benchPctText + '</strong> 差不多。这十天的买卖没有明显加分或减分，但过程里的心态，只有你自己知道。');
+    }
+
+    if (count === 0) {
+      insights.push('一次都没交易，说明你很沉得住气，也可能只是还没想好。下一次，不妨用虚拟资金做一次决定，感受一下涨跌时自己的心跳。');
+    } else if (count >= 6) {
+      insights.push('你一共交易了 <strong>' + count + ' 次</strong>（买入 ' + sim.buyCount + ' 次、卖出 ' + sim.sellCount + ' 次）。操作挺频繁的：每一笔是提前想好的，还是被当天的涨跌牵着走？现实里，频繁交易还会累积手续费和买卖价差。');
+    } else if (count >= 2) {
+      insights.push('你一共做了 <strong>' + count + ' 笔交易</strong>（买入 ' + sim.buyCount + ' 次、卖出 ' + sim.sellCount + ' 次）。试着给每一笔写下理由：是因为小店更值钱了，还是因为看到上涨或下跌心里发痒？');
+    } else {
+      insights.push('你只做了 <strong>1 笔交易</strong>。次数少不代表不对，关键是下单前有没有想清楚理由。');
+    }
+
+    if (sim.shares > 0) {
+      const ratio = total > 0 ? (sim.shares * price / total) * 100 : 0;
+      insights.push('第 10 天收盘时，你还持有 <strong>' + sim.shares + ' 股</strong>，占总资产的 <strong>' + ratio.toFixed(1) + '%</strong>。继续持有不是错，但可以提前问自己一句：如果明天跌了，我会怎么做？');
+    } else if (sim.buyCount > 0) {
+      insights.push('第 10 天收盘时，你手里全是现金。落袋为安没有错，但空仓也是一种选择——同样值得为自己的决定复盘。');
+    } else {
+      insights.push('收官时你的账户还是 <strong>¥2,000.00</strong> 现金。看懂规则以后，下一次可以拿虚拟资金做一个小决定，体验一下“做判断”的感觉。');
+    }
+
+    simEls.resInsights.innerHTML = insights.map((item) => '<li>' + item + '</li>').join('');
+    simEls.result.hidden = false;
+
+    window.requestAnimationFrame(() => {
+      try {
+        simEls.result.scrollIntoView({ behavior: scrollMode(), block: 'start' });
+      } catch (err) {
+        simEls.result.scrollIntoView();
+      }
+      window.setTimeout(() => {
+        try {
+          simEls.resultTitle.focus({ preventScroll: true });
+        } catch (err) {
+          simEls.resultTitle.focus();
+        }
+      }, reduceMotion ? 0 : 420);
+    });
+  }
+
+  function resetSim() {
+    sim = createSimState();
+    lastTotalShown = null;
+    simEls.result.hidden = true;
+    showWaitingNews();
+    renderSim();
+    try {
+      simEls.nextDayBtn.focus({ preventScroll: true });
+    } catch (err) {
+      simEls.nextDayBtn.focus();
+    }
+    try {
+      simEls.simCard.scrollIntoView({ behavior: scrollMode(), block: 'start' });
+    } catch (err) {
+      simEls.simCard.scrollIntoView();
+    }
+  }
+
+  simEls.buyBtn.addEventListener('click', buyOneLot);
+  simEls.sellBtn.addEventListener('click', sellOneLot);
+  simEls.nextDayBtn.addEventListener('click', advanceDay);
+  simEls.resetBtn.addEventListener('click', resetSim);
+
+  /* 初始化 */
+  showWaitingNews();
+  renderSim();
+
+  /* 宽度变化时重画图表（只在宽度真的变了才重画，避免循环） */
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (Math.abs(simEls.chartWrap.clientWidth - lastChartWidth) > 1) renderChart();
+    }, 120);
+  });
+  if ('ResizeObserver' in window) {
+    const chartObserver = new ResizeObserver(() => {
+      const cw = simEls.chartWrap.clientWidth;
+      if (cw > 0 && Math.abs(cw - lastChartWidth) > 1) renderChart();
+    });
+    chartObserver.observe(simEls.chartWrap);
+  }
+})();
+
+  </script>
+</body>
+</html>
